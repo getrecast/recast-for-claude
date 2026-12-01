@@ -67,6 +67,7 @@ Use this to match the user's description to the correct `report_type`.
 | "Lower funnel details", "what drives branded search spend?", "upper-to-lower funnel waterfall" | `compute_lower_funnel_waterfall` | `start_date`, `end_date` | Yes |
 | "Upper funnel details", "how much of my ROI comes from lower funnel?", "indirect ROI" | `compute_upper_funnel_details` | `start_date`, `end_date`, `channels` | No |
 | "Context variables", "price effects", "brand awareness impact", "external factors on marketing effectiveness" | `compute_context_variable_summary` | `start_date`, `end_date` | Yes |
+| "LTV", "lifetime value by channel", "which channels bring in the most valuable customers?", "customer quality", "LTV vs initial acquisition" | `compute_ltv_summary` | `start_date`, `end_date` | No |
 | "In-sample model fit", "how well does the model fit the data?", "model diagnostics", "predicted vs actual over time" | `compute_in_sample_model_fit` | `start_date`, `end_date` | No |
 | "Marketing vs baseline", "organic share vs marketing share", "how much does marketing move my KPI?", "daily baseline vs marketing series" | `compute_marketing_vs_baseline` | `start_date`, `end_date` | No |
 | "Priors vs posteriors", "did the priors change?", "time shift priors", "baseline prior range" | `compute_prior_vs_posterior` | `start_date`, `end_date`, `channels` | Yes |
@@ -155,6 +156,11 @@ Shows the effect of contextual variables (price, brand awareness, etc.) on marke
 
 **Downloads**: `effect_over_time-{variable}` (one per contextual variable): a daily series with the variable's value and its effect on baseline and marketing (mean, median and quartiles).
 
+### compute_ltv_summary
+Shows the lifetime value of the customers each channel acquired in the period, how value per customer changes day by day, and each channel's share of customers vs. share of value. Only runs on LTV models with the report enabled for the client; other models return 422 "is not a supported report_type". `end_date` can't be later than the model's last date of data.
+
+**Downloads**: `summary` (value per customer by channel, including Baseline and Spikes; mean, median and quantiles), `daily` (value per customer by day across all customers) and `shares` (each channel's share of customers and share of value). Changes in value over time apply to all channels together, so the ranking of channels in `summary` doesn't change with the date range. Channels that acquired no customers appear in `shares` at 0 but are left out of `summary`.
+
 ### compute_in_sample_model_fit
 Model diagnostic: shows predicted vs. actual KPI in-sample, with fit statistics. Use this to assess how well the model fits the training data (in contrast to the backtest which evaluates out-of-sample prediction).
 
@@ -227,7 +233,7 @@ Diagnoses why a channel's estimate is uncertain. Each channel gets a lack-of-sig
 ```
 
 ### Group 2 — Date Range
-`compute_insights_overview`, `compute_spend_summary`, `compute_period_summary`, `compute_marketing_vs_baseline`, `compute_lower_funnel_waterfall`, `compute_in_sample_model_fit`, `compute_context_variable_summary`, `compute_channel_uncertainty_drivers`
+`compute_insights_overview`, `compute_spend_summary`, `compute_period_summary`, `compute_marketing_vs_baseline`, `compute_lower_funnel_waterfall`, `compute_in_sample_model_fit`, `compute_context_variable_summary`, `compute_channel_uncertainty_drivers`, `compute_ltv_summary`
 
 ```json
 {

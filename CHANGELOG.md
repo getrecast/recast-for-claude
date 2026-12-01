@@ -3,6 +3,16 @@
 All notable changes to the Recast marketplace and plugin for Claude Code are
 documented in this file. This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.11.0] - 2026-12-01
+
+### Added
+
+- **Reporter skill: LTV summary report.** Added `compute_ltv_summary`, which
+  shows the lifetime value of the customers each channel acquired, value per
+  customer by day, and each channel's share of customers vs. share of value.
+  The skill covers its intents, required dates, downloads, and that it only
+  runs on LTV models with the report enabled for the client.
+
 ## [1.10.0] - 2026-11-19
 
 ### Added
