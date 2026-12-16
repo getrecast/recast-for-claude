@@ -1,0 +1,13 @@
+{
+  "client_slug": "your_client_slug",
+  "kpi_name": "Your KPI Name",
+  "brand": {
+    "name": "Your Brand",
+    "primary_color": "#E37C65",
+    "accent_color": "#161614"
+  },
+  "page_title": "Spend Decomposition Waterfall",
+  "output_path": "./spend-decomposition.html",
+  "data_dir": "./data",
+  "window_days": 30
+}

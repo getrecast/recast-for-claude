@@ -1,0 +1,14 @@
+{
+  "client_slug": "your_client_slug",
+  "kpi_name": "Your KPI Name",
+  "brand": {
+    "name": "Your Brand",
+    "primary_color": "#E37C65",
+    "accent_color": "#161614"
+  },
+  "page_title": "Incrementality-Adjusted CPA",
+  "output_path": "./incrementality-cpa.html",
+  "data_dir": "./data",
+  "window_days": 30,
+  "platform_cpa_csv": "./platform-cpa.csv"
+}

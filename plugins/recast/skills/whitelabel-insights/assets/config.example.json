@@ -1,0 +1,19 @@
+{
+  "client_slug": "your_client_slug",
+  "kpi_name": "Your KPI Name",
+  "brand": {
+    "name": "Your Brand",
+    "tag": "Analytics",
+    "primary_color": "#473091",
+    "accent_color": "#9D8FFF",
+    "logo_path": "./your-logo.svg"
+  },
+  "user": {
+    "name": "Your Team",
+    "initials": "YT"
+  },
+  "page_title": "Channel-Level Incremental Insights",
+  "output_path": "./whitelabel-insights.html",
+  "data_dir": "./data",
+  "history_start": "2024-04-08"
+}

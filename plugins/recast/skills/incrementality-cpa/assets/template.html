@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{PAGE_TITLE}} · {{BRAND_NAME}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #F9F8F4; --card: #FFFFFF;
+  --border: #E2E0DA; --border-soft: #EBE9E3;
+  --primary: {{PRIMARY_COLOR}};
+  --coral-bg: rgba(227,124,101,0.08);
+  --coral-dark: {{PRIMARY_COLOR}};
+  --ink: {{ACCENT_COLOR}}; --ink-2: #3A3A36; --ink-3: #6B6B66; --ink-4: #9A9A95;
+  --green: #2D7D46; --green-bg: rgba(45,125,70,0.10);
+  --amber: #A0680A; --amber-bg: rgba(160,104,10,0.10);
+  --red: #B83232; --red-bg: rgba(184,50,50,0.10);
+  --display: 'Barlow', sans-serif;
+  --sans: 'Inter', sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+.page { max-width: 1280px; margin: 0 auto; padding: 40px 32px 80px; }
+.frame { background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px; padding: 18px; box-shadow: 12px 14px 0 0 var(--ink); position: relative; }
+.frame-inner { border: 1px solid var(--border); border-radius: 10px; background: #fdfcfa; padding: 44px 52px 36px; }
+.brand-mark { position: absolute; top: 28px; right: 28px; font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--ink); }
+.head { max-width: 880px; margin: 0 auto 16px; text-align: center; }
+.eyebrow { font-family: var(--display); font-size: 13px; letter-spacing: 0.05em; color: var(--primary); font-weight: 600; text-transform: uppercase; margin-bottom: 14px; display: inline-flex; align-items: center; gap: 12px; }
+.eyebrow::before, .eyebrow::after { content: ''; width: 24px; height: 1px; background: var(--primary); }
+h1 { font-family: var(--display); font-size: clamp(34px, 4vw, 46px); font-weight: 600; letter-spacing: -0.022em; line-height: 1.1; margin-bottom: 14px; }
+.sub { font-style: italic; color: #8d8a82; font-size: 17px; line-height: 1.5; margin: 0 auto; max-width: 660px; }
+.rule { height: 1px; background: var(--border); margin: 32px 0 28px; }
+
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+.tile-label { font-family: var(--display); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; margin-bottom: 8px; }
+.tile-value { font-family: var(--display); font-size: 28px; letter-spacing: -0.02em; font-weight: 600; line-height: 1; }
+.tile-value.warn { color: var(--primary); }
+.tile-delta { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+.sec-h { font-family: var(--display); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #a39d92; margin: 0 0 16px; font-weight: 600; }
+
+.table-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+thead th { background: var(--ink); color: white; text-align: left; font-weight: 600; font-size: 12.5px; padding: 16px 18px; white-space: nowrap; }
+thead th.num { text-align: right; }
+thead th .sub { display: block; color: #9a958d; font-weight: 400; font-size: 11px; font-style: normal; margin-top: 3px; }
+tbody td { padding: 14px 18px; border-top: 1px solid var(--border-soft); font-variant-numeric: tabular-nums; }
+tbody tr:first-child td { border-top: 0; }
+tbody tr:hover td { background: #faf8f4; }
+.chan-name { font-weight: 600; font-size: 15px; color: var(--ink); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.factor-pill { display: inline-block; padding: 4px 10px; border-radius: 100px; font-family: var(--display); font-size: 13px; font-weight: 600; }
+.factor-pill.good { background: var(--green-bg); color: var(--green); }
+.factor-pill.mid { background: var(--amber-bg); color: var(--amber); }
+.factor-pill.bad { background: var(--red-bg); color: var(--red); }
+.factor-pill.over { background: var(--coral-bg); color: var(--coral-dark); }
+
+.explainer { margin-top: 32px; padding: 22px 26px; background: #faf6ee; border: 1px solid var(--border); border-radius: 10px; }
+.explainer h4 { font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 10px; }
+.explainer p { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin: 0 0 8px; }
+.explainer p:last-child { margin: 0; }
+
+.foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-soft); font-family: var(--mono); font-size: 12px; color: var(--ink-4); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 980px) { .summary { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 720px) { .frame-inner { padding: 28px 22px; } .table-wrap { overflow-x: auto; } table { min-width: 760px; } }
+</style>
+</head>
+<body>
+
+<div class="page">
+<div class="frame">
+<div class="frame-inner">
+
+  <div class="brand-mark">{{BRAND_NAME}}</div>
+
+  <div class="head">
+    <div class="eyebrow">{{PAGE_TITLE}}</div>
+    <h1>What your channels actually return.</h1>
+    <p class="sub">Take your in-platform ROI. Multiply by Recast's incrementality factor. Get the daily incremental ROI you can trust — refreshed every time the model updates.</p>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="summary" id="summary"></div>
+
+  <p class="sec-h">Per-channel breakdown</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th class="num">Spend</th>
+          <th class="num">Platform ROI<span class="sub">in-platform metric</span></th>
+          <th class="num">Incrementality Factor<span class="sub">recast ÷ platform</span></th>
+          <th class="num">Daily Incremental ROI<span class="sub">platform × factor</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="explainer">
+    <h4>How to read this report</h4>
+    <p><strong>Platform ROI</strong> is the daily in-platform metric your team already sees in Meta, Google, etc. — built from last-click or view-through attribution.</p>
+    <p>The <strong>Incrementality Factor</strong> is Recast's adjustment, updated each time the model re-runs (weekly or monthly). A factor below 1 means the platform is over-claiming credit; above 1 means the platform is under-crediting the channel (common for upper-funnel like Linear TV and Podcast).</p>
+    <p><strong>Daily Incremental ROI = Platform ROI × Incrementality Factor.</strong> Once Recast publishes the factor, your team can multiply against in-platform numbers any day. No need to wait for the next model run for a directionally correct read.</p>
+  </div>
+
+  <div class="foot">
+    <span>{{KPI_NAME}} model · {{START_DATE}} → {{END_DATE}} · refreshed {{MODEL_END_DATE}}</span>
+    <span>Powered by the Recast API · <a href="https://research.getrecast.com/report-template-library/" style="color: inherit;">Reports Library</a></span>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+window.REAL_DATA = {{REAL_DATA_JSON}};
+
+const fmtMoney = v => v == null ? "—" : "$" + Math.round(v).toLocaleString();
+const fmtMoneyShort = v => {
+  if (v == null) return "—";
+  if (Math.abs(v) >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
+  if (Math.abs(v) >= 1e3) return "$" + Math.round(v / 1e3) + "K";
+  return "$" + Math.round(v);
+};
+const fmtX = v => v == null ? "—" : v.toFixed(2) + "×";
+const factorClass = f => f == null ? "" : f >= 1.0 ? "over" : (f >= 0.85 ? "good" : (f >= 0.5 ? "mid" : "bad"));
+
+const rows = window.REAL_DATA.rows || [];
+const summary = window.REAL_DATA.summary || {};
+
+document.getElementById("summary").innerHTML = [
+  { label: "Window spend", value: fmtMoneyShort(summary.total_spend), delta: `Across ${rows.length} channels` },
+  { label: "Platform-attributed revenue", value: fmtMoneyShort(summary.platform_revenue), delta: `Blended ROI ${fmtX(summary.blended_platform_roas)}` },
+  { label: "Recast incremental revenue", value: fmtMoneyShort(summary.recast_revenue), delta: `Blended incremental ROI ${fmtX(summary.blended_recast_roas)}`, warn: true },
+  { label: "Blended incrementality factor", value: fmtX(summary.blended_factor), delta: summary.blended_factor < 1 ? `${((1 - summary.blended_factor) * 100).toFixed(0)}% of platform credit is not incremental` : "Recast credits more than the platforms" },
+].map(t => `
+  <div class="tile">
+    <div class="tile-label">${t.label}</div>
+    <div class="tile-value${t.warn ? " warn" : ""}">${t.value}</div>
+    <div class="tile-delta">${t.delta}</div>
+  </div>
+`).join("");
+
+const tbody = document.getElementById("rows");
+rows.forEach(r => {
+  const incRoi = r.factor == null ? null : r.platform_roas * r.factor;
+  const cls = factorClass(r.factor);
+  const tr = document.createElement("tr");
+  tr.innerHTML = `
+    <td><span class="chan-name">${r.channel}</span></td>
+    <td class="num">${fmtMoney(r.spend)}</td>
+    <td class="num">${fmtX(r.platform_roas)}</td>
+    <td class="num">${r.factor == null ? "—" : `<span class="factor-pill ${cls}">${r.factor >= 1.0 ? "↑ " : ""}${r.factor.toFixed(2)}×</span>`}</td>
+    <td class="num"><strong>${fmtX(incRoi)}</strong></td>
+  `;
+  tbody.appendChild(tr);
+});
+</script>
+
+</body>
+</html>

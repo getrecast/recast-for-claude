@@ -1,0 +1,12 @@
+{
+  "client_slug": "your_client_slug",
+  "kpi_name": "Your KPI Name",
+  "brand": {
+    "name": "Your Brand",
+    "primary_color": "#E37C65",
+    "accent_color": "#161614"
+  },
+  "page_title": "Channel mROI · Stock-Picker View",
+  "output_path": "./channel-mroi.html",
+  "data_dir": "./data"
+}

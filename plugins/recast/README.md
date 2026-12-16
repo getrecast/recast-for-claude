@@ -76,6 +76,17 @@ Invoked under the `recast:` namespace, or triggered automatically when Claude de
 | Forecaster API | `/recast:forecaster-api` | Translates forecasting goals into Forecast / Spend Forecast API requests — predicts the outcomes of a known budget |
 | Optimizer API | `/recast:optimizer-api` | Translates optimization goals into Optimizer API requests (objectives, constraints, channel budgets, multi-KPI) — prescribes the budget to hit a goal |
 | Plans API | `/recast:plans-api` | Creates Plans (from scratch or from a successful optimization), edits a plan by adding a new version, creates, edits and deletes Goals, checks and fixes a plan's compatibility with a KPI, and reads Plans, versions, budgets, forecasts/counterfactuals, spend adherence, and Goal pacing |
+| Experimentation Roadmap | `/recast:experimentation-roadmap` | Charts each channel's spend against how uncertain the model is about its ROI, and ranks where the next lift test is worth running |
+| Cross-unit ROI Charts | `/recast:cross-unit-roi-charts` | Compares channel ROI across two business units or revenue dashboards and builds a combined-ROI stacked chart and a spend-sized positioning chart (ROI models only) |
+| Channel mROI | `/recast:channel-mroi` | Ranks every channel by current marginal ROI with week-over-week and month-over-month momentum, classifies each as Strong / Healthy / Saturating, and builds one branded HTML report (runs a local Python script; needs RECAST_PAT) |
+| Incrementality-Adjusted CPA | `/recast:incrementality-cpa` | Compares each channel's in-platform ROAS (from your CSV) with Recast's incremental ROI, computes an incrementality factor per channel, and builds one branded HTML report (runs a local Python script; needs RECAST_PAT) |
+| Period-over-Period Comparison | `/recast:period-comparison` | Shows spend and ROI for every channel, current period against the period before, with deltas, a grouped bar chart and a detail table, as one branded HTML report (runs a local Python script; needs RECAST_PAT) |
+| Saturation Curves | `/recast:saturation-curves` | Draws each channel's saturation curve with current spend position, percent saturated and remaining headroom, as one branded HTML report (runs a local Python script; needs RECAST_PAT) |
+| Spend Decomposition | `/recast:spend-decomposition` | Splits total outcome in a period into the organic baseline plus each channel's incremental contribution, as a waterfall in one branded HTML report (runs a local Python script; needs RECAST_PAT) |
+| Testing Roadmap | `/recast:testing-roadmap` | Plots each channel's modeled uncertainty against current spend and ranks lift-test candidates, with optional prior test history, as one branded HTML report (runs a local Python script; needs RECAST_PAT) |
+| Whitelabel Insights | `/recast:whitelabel-insights` | Builds a full Recast Insights dashboard re-branded with your name, colors and logo, as one HTML file (about 14 reports, first run takes 7-12 minutes) (runs a local Python script; needs RECAST_PAT) |
+| Deployment Comparison | `/recast:deployment-comparison` | Compares two model deployments of the same dashboard on channel ROI/CPA, KPI contribution, and marketing vs baseline over trailing 30/90/365-day windows, and builds a deck of observations for the analyst to narrate |
+| Lower-Funnel Decomposition | `/recast:lower-funnel-decomposition` | Splits a lower-funnel channel's modeled effect into organic baseline plus each upper-funnel channel that drove it |
 
 ## MCP server
 

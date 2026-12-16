@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{PAGE_TITLE}} · {{BRAND_NAME}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #F9F8F4; --bg-alt: #F2F0EA; --card: #FFFFFF;
+  --border: #E2E0DA; --border-soft: #EBE9E3;
+  --primary: {{PRIMARY_COLOR}};
+  --primary-dark: {{PRIMARY_COLOR}};
+  --ink: {{ACCENT_COLOR}}; --ink-2: #3A3A36; --ink-3: #6B6B66; --ink-4: #9A9A95;
+  --green: #2D7D46; --green-bg: rgba(45,125,70,0.10);
+  --amber: #A0680A; --amber-bg: rgba(160,104,10,0.10);
+  --red: #B83232; --red-bg: rgba(184,50,50,0.10);
+  --display: 'Barlow', -apple-system, sans-serif;
+  --sans: 'Inter', -apple-system, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+.page { max-width: 1280px; margin: 0 auto; padding: 40px 32px 80px; }
+.frame { background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px; padding: 18px; box-shadow: 12px 14px 0 0 var(--ink); position: relative; }
+.frame-inner { border: 1px solid var(--border); border-radius: 10px; background: #fdfcfa; padding: 44px 52px 36px; position: relative; }
+.brand-mark { position: absolute; top: 28px; right: 28px; font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--ink); letter-spacing: 0.02em; }
+.head { max-width: 880px; margin: 0 auto 16px; text-align: center; }
+.eyebrow { font-family: var(--display); font-size: 13px; letter-spacing: 0.05em; color: var(--primary); font-weight: 600; text-transform: uppercase; margin-bottom: 14px; display: inline-flex; align-items: center; gap: 12px; }
+.eyebrow::before, .eyebrow::after { content: ''; width: 24px; height: 1px; background: var(--primary); }
+h1 { font-family: var(--display); font-size: clamp(34px, 4vw, 46px); font-weight: 600; letter-spacing: -0.022em; line-height: 1.1; margin-bottom: 14px; color: var(--ink); }
+.sub { font-style: italic; color: #8d8a82; font-size: 17px; line-height: 1.5; margin: 0 auto; max-width: 660px; }
+.rule { height: 1px; background: var(--border); margin: 32px 0 28px; }
+
+.summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 36px; }
+.tile { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; }
+.tile-label { font-family: var(--display); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; margin-bottom: 8px; }
+.tile-value { font-family: var(--display); font-size: 28px; letter-spacing: -0.02em; font-weight: 600; color: var(--ink); line-height: 1; }
+.tile-value.warn { color: var(--primary); }
+.tile-delta { margin-top: 6px; font-size: 12.5px; color: var(--ink-3); }
+
+.sec-h { font-family: var(--display); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #a39d92; margin: 0 0 16px; font-weight: 600; }
+
+.curves-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 36px; }
+.curve-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px 14px; }
+.curve-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; gap: 12px; }
+.curve-name { font-weight: 600; font-size: 15px; color: var(--ink); letter-spacing: -0.005em; }
+.curve-status { display: inline-block; padding: 3px 8px; border-radius: 4px; font-family: var(--display); font-size: 10px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; }
+.curve-status.headroom { background: var(--green-bg); color: var(--green); }
+.curve-status.tight { background: var(--amber-bg); color: var(--amber); }
+.curve-status.saturated { background: var(--red-bg); color: var(--red); }
+.curve-stats { display: flex; gap: 16px; font-family: var(--display); font-size: 12px; color: var(--ink-3); margin-bottom: 8px; flex-wrap: wrap; }
+.curve-stats b { color: var(--ink); font-weight: 600; font-size: 14px; }
+.curve-svg { width: 100%; height: 140px; display: block; }
+
+.table-wrap { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--card); }
+table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+thead th { background: var(--ink); color: white; text-align: left; font-weight: 600; font-size: 12.5px; letter-spacing: 0.01em; padding: 16px 18px; white-space: nowrap; font-family: var(--sans); }
+thead th.num { text-align: right; }
+thead th .sub { display: block; color: #9a958d; font-weight: 400; font-size: 11px; font-style: normal; margin-top: 3px; }
+tbody td { padding: 14px 18px; border-top: 1px solid var(--border-soft); vertical-align: middle; font-variant-numeric: tabular-nums; }
+tbody tr:first-child td { border-top: 0; }
+tbody tr:hover td { background: #faf8f4; }
+.chan-name { font-weight: 600; font-size: 15px; color: var(--ink); }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.bar-track { position: relative; width: 140px; height: 8px; background: #efece4; border-radius: 4px; display: inline-block; vertical-align: middle; }
+.bar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 4px; }
+.bar-fill.headroom { background: var(--green); }
+.bar-fill.tight { background: var(--amber); }
+.bar-fill.saturated { background: var(--red); }
+
+.explainer { margin-top: 32px; padding: 22px 26px; background: #faf6ee; border: 1px solid var(--border); border-radius: 10px; }
+.explainer h4 { font-family: var(--display); font-size: 14px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-2); margin-bottom: 10px; }
+.explainer p { font-size: 14px; color: var(--ink-2); line-height: 1.6; margin: 0 0 8px; }
+.explainer p:last-child { margin: 0; }
+
+.foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-soft); font-family: var(--mono); font-size: 12px; color: var(--ink-4); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+
+@media (max-width: 980px) {
+  .summary { grid-template-columns: repeat(2, 1fr); }
+  .curves-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 720px) {
+  .frame-inner { padding: 28px 22px; }
+  .table-wrap { overflow-x: auto; }
+  table { min-width: 760px; }
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+<div class="frame">
+<div class="frame-inner">
+
+  <div class="brand-mark">{{BRAND_NAME}}</div>
+
+  <div class="head">
+    <div class="eyebrow">Saturation Curve Tracker</div>
+    <h1>How much headroom is left on each channel.</h1>
+    <p class="sub">{{KPI_NAME}} response curves, channel by channel. See where current spend sits relative to the saturation point — and how much room there is to scale before diminishing returns kick in hard.</p>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="summary" id="summary"></div>
+
+  <p class="sec-h">Per-channel response curves</p>
+  <div class="curves-grid" id="curves"></div>
+
+  <p class="sec-h">Headroom detail</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th class="num">{{SPEND_WINDOW_DAYS}}d Spend</th>
+          <th class="num">% Saturated<span class="sub">curve position</span></th>
+          <th>Headroom</th>
+          <th class="num">mROI at current</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="explainer">
+    <h4>How to read this report</h4>
+    <p>Each curve plots <strong>incremental impact</strong> against <strong>spend</strong> for that channel, taken directly from your Recast model. Small spend earns less than proportional return; mid-range spend is most efficient; high spend hits diminishing returns.</p>
+    <p>The dot on each curve marks where the channel is sitting right now. <strong>% Saturated</strong> is the curve's position between zero and the asymptote — channels near 50% are in the steep, high-return zone; channels near 90% are flattening fast.</p>
+    <p><strong>Headroom</strong> is the additional spend you can add before marginal ROI drops below 2×. Use it to size reallocation decisions.</p>
+  </div>
+
+  <div class="foot">
+    <span>{{KPI_NAME}} model · {{SPEND_WINDOW_DAYS}}-day spend window · curves refit {{MODEL_END_DATE}}</span>
+    <span>Powered by the Recast API · <a href="https://research.getrecast.com/report-template-library/" style="color: inherit;">Reports Library</a></span>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+window.REAL_DATA = {{REAL_DATA_JSON}};
+
+const fmtMoney = v => {
+  if (v == null) return "—";
+  if (Math.abs(v) >= 1e6) return "$" + (v / 1e6).toFixed(2) + "M";
+  if (Math.abs(v) >= 1e3) return "$" + Math.round(v / 1e3).toLocaleString() + "K";
+  return "$" + Math.round(v);
+};
+const fmtX = v => v == null ? "—" : v.toFixed(2) + "×";
+const fmtPct = v => v == null ? "—" : v.toFixed(0) + "%";
+
+const statusLabel = s =>
+  s == null ? "—" : (s === "headroom" ? "Room to scale" : (s === "tight" ? "Tight" : "Saturated"));
+
+const dotColorFor = status =>
+  status === "headroom" ? "#2D7D46" : (status === "tight" ? "#A0680A" : "#B83232");
+
+function mroiAt(points, spend) {
+  // Slope at `spend` using the two nearest points.
+  if (!points || points.length < 2) return null;
+  for (let i = 0; i < points.length - 1; i++) {
+    const a = points[i], b = points[i + 1];
+    if (a.spend <= spend && spend <= b.spend && b.spend !== a.spend) {
+      return (b.impact - a.impact) / (b.spend - a.spend);
+    }
+  }
+  const last = points[points.length - 1];
+  const prev = points[points.length - 2];
+  if (last.spend === prev.spend) return null;
+  return (last.impact - prev.impact) / (last.spend - prev.spend);
+}
+
+const channels = (window.REAL_DATA && window.REAL_DATA.channels) || [];
+
+// ----- Summary tiles -----
+const summaryEl = document.getElementById("summary");
+const totalCh = channels.length;
+const headroomCh = channels.filter(c => c.status === "headroom").length;
+const tightCh = channels.filter(c => c.status === "tight").length;
+const satCh = channels.filter(c => c.status === "saturated").length;
+const totalSpend = channels.reduce((s, c) => s + (c.current_spend || 0), 0);
+const weightedSat = totalSpend > 0
+  ? channels.reduce((s, c) => s + (c.pct_saturated || 0) * (c.current_spend || 0), 0) / totalSpend
+  : 0;
+const avgHeadroom = Math.max(0, 100 - weightedSat);
+
+const tiles = [
+  { label: "Channels w/ headroom", value: `${headroomCh} / ${totalCh}`, delta: "Below 70% saturated" },
+  { label: "Channels w/ saturation risk", value: `${tightCh} / ${totalCh}`, delta: "70-90% saturated", warn: true },
+  { label: "Saturated", value: `${satCh} / ${totalCh}`, delta: "Above 90% — scale back or hold" },
+  { label: "Avg headroom", value: fmtPct(avgHeadroom), delta: "Weighted by current spend" },
+];
+summaryEl.innerHTML = tiles.map(t => `
+  <div class="tile">
+    <div class="tile-label">${t.label}</div>
+    <div class="tile-value${t.warn ? " warn" : ""}">${t.value}</div>
+    <div class="tile-delta">${t.delta}</div>
+  </div>
+`).join("");
+
+// ----- Curve cards -----
+const curvesEl = document.getElementById("curves");
+channels.forEach(c => {
+  const W = 320, H = 140, padL = 8, padR = 8, padT = 8, padB = 22;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const pts = c.points || [];
+  const xMax = Math.max(...pts.map(p => p.spend), c.current_spend || 0) || 1;
+  const yMax = Math.max(...pts.map(p => p.impact), c.current_impact || 0) || 1;
+
+  let path = "";
+  pts.forEach((p, i) => {
+    const x = padL + (p.spend / xMax) * chartW;
+    const y = padT + chartH - (p.impact / yMax) * chartH;
+    path += (i === 0 ? "M" : "L") + x.toFixed(1) + "," + y.toFixed(1);
+  });
+
+  const hasCurrentSpend = c.current_spend != null;
+  const curX = hasCurrentSpend ? padL + (c.current_spend / xMax) * chartW : 0;
+  const curY = hasCurrentSpend ? padT + chartH - ((c.current_impact || 0) / yMax) * chartH : 0;
+  const dotColor = dotColorFor(c.status);
+  const mroi = hasCurrentSpend ? mroiAt(pts, c.current_spend) : null;
+  const currentMarker = hasCurrentSpend ? `
+      <line x1="${curX}" y1="${H - padB}" x2="${curX}" y2="${curY}" stroke="${dotColor}" stroke-width="1" stroke-dasharray="2,3"/>
+      <circle cx="${curX}" cy="${curY}" r="4.5" fill="${dotColor}" stroke="white" stroke-width="1.5"/>` : "";
+  const statusPill = c.status ? `<span class="curve-status ${c.status}">${statusLabel(c.status)}</span>` : "";
+
+  const card = document.createElement("div");
+  card.className = "curve-card";
+  card.innerHTML = `
+    <div class="curve-head">
+      <span class="curve-name">${c.channel}</span>
+      ${statusPill}
+    </div>
+    <div class="curve-stats">
+      <span>Current <b>${fmtMoney(c.current_spend)}</b></span>
+      <span>Saturated <b>${fmtPct(c.pct_saturated)}</b></span>
+      <span>mROI <b>${fmtX(mroi)}</b></span>
+      <span>Headroom <b>${fmtMoney(c.headroom_spend)}</b></span>
+    </div>
+    <svg class="curve-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+      <line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#efece4" stroke-width="1"/>
+      <line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="#efece4" stroke-width="1"/>
+      <path d="${path}" fill="none" stroke="var(--primary)" stroke-width="2"/>
+      ${currentMarker}
+      <text x="${padL}" y="${H - 6}" font-family="Barlow" font-size="10" fill="#9a958d">$0</text>
+      <text x="${W - padR}" y="${H - 6}" text-anchor="end" font-family="Barlow" font-size="10" fill="#9a958d">${fmtMoney(xMax)}</text>
+    </svg>
+  `;
+  curvesEl.appendChild(card);
+});
+
+// ----- Table rows -----
+const tbody = document.getElementById("rows");
+channels
+  .slice()
+  .sort((a, b) => (b.pct_saturated || 0) - (a.pct_saturated || 0))
+  .forEach(c => {
+    const mroi = c.current_spend == null ? null : mroiAt(c.points || [], c.current_spend);
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><span class="chan-name">${c.channel}</span></td>
+      <td class="num">${fmtMoney(c.current_spend)}</td>
+      <td class="num"><strong>${fmtPct(c.pct_saturated)}</strong></td>
+      <td>
+        <span class="bar-track"><span class="bar-fill ${c.status || ""}" style="width:${Math.min(c.pct_saturated || 0, 100)}%"></span></span>
+      </td>
+      <td class="num">${fmtX(mroi)}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+</script>
+
+</body>
+</html>

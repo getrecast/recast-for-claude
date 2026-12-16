@@ -3,6 +3,59 @@
 All notable changes to the Recast marketplace and plugin for Claude Code are
 documented in this file. This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.1] - 2026-12-15
+
+### Fixed
+
+- **Report scripts only send your API token to Recast.** The local report
+  scripts now stop with a clear message if `RECAST_API_BASE` (in the
+  environment or `.env`) points anywhere other than an https `getrecast.com`
+  address, so the token is never sent to another host.
+
+- **Missing values no longer show as zero.** When the model doesn't return a
+  value, Channel mROI, Incrementality-Adjusted CPA and Period-over-Period
+  Comparison show "—" instead of 0, and Spend Decomposition stops with a clear
+  message instead of drawing a zero baseline.
+
+- **Whitelabel Insights period dates.** The 7-, 30-, 90- and 365-day sections
+  now show their actual start dates.
+
+- **Saturation Curves current spend.** Each channel's current-spend marker now
+  uses the model's actual spend for the curve window instead of an estimate.
+  A channel with no known spend shows "—".
+
+### Changed
+
+- **Experimentation Roadmap and Lower-Funnel Decomposition** follow the Recast
+  MCP's report flow: dates come from the MCP's date tool, and Claude waits for
+  each report to finish instead of repeatedly checking on it.
+
+- **Customizing a report skill.** The customization guide of each skill that
+  runs a local script now explains how to copy the skill out of the plugin
+  before editing it, since plugin updates replace the plugin's files.
+
+- **Plans skill description** shortened to fit Claude Code's 1,024-character
+  limit for skill descriptions.
+
+## [1.12.0] - 2026-12-03
+
+### Added
+
+- **Report library skills.** Eleven skills that build ready-made Recast
+  reports, previously downloaded one by one from the Recast AI library website.
+  - **Skills that help create reports using the MCP:** Experimentation
+    Roadmap, Deployment Comparison, Lower-Funnel Decomposition and Cross-unit
+    ROI Charts.
+  - **Skills that help create reports using the API and a local script:**
+    Channel mROI, Incrementality-Adjusted CPA, Period-over-Period Comparison,
+    Saturation Curves, Spend Decomposition, Testing Roadmap and Whitelabel
+    Insights. These require a Recast API PAT saved to the environment or to a
+    local `.env` file.
+
+- **Each skill is available as a single download with each release.** For
+  tools that install skills from a zip file, each release carries a
+  `recast-<skill>.zip` file.
+
 ## [1.11.0] - 2026-12-01
 
 ### Added

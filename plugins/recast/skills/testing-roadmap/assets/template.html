@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{PAGE_TITLE}} · {{BRAND_NAME}}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg: #F9F8F4; --card: #FFFFFF;
+  --border: #E2E0DA; --border-soft: #EBE9E3;
+  --primary: {{PRIMARY_COLOR}};
+  --ink: {{ACCENT_COLOR}}; --ink-2: #3A3A36; --ink-3: #6B6B66; --ink-4: #9A9A95;
+  --muted: #c9c4ba;
+  --display: 'Barlow', sans-serif;
+  --sans: 'Inter', sans-serif;
+  --mono: ui-monospace, Menlo, monospace;
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; }
+.page { max-width: 1280px; margin: 0 auto; padding: 40px 32px 80px; }
+.frame { background: var(--card); border: 1.5px solid var(--ink); border-radius: 14px; padding: 18px; box-shadow: 12px 14px 0 0 var(--ink); position: relative; }
+.frame-inner { border: 1px solid var(--border); border-radius: 10px; background: #fdfcfa; padding: 44px 52px 36px; }
+.brand-mark { position: absolute; top: 28px; right: 28px; font-family: var(--display); font-weight: 700; font-size: 13px; color: var(--ink); }
+.head { max-width: 880px; margin: 0 auto 16px; text-align: center; }
+.eyebrow { font-family: var(--display); font-size: 13px; letter-spacing: 0.05em; color: var(--primary); font-weight: 600; text-transform: uppercase; margin-bottom: 14px; display: inline-flex; align-items: center; gap: 12px; }
+.eyebrow::before, .eyebrow::after { content: ''; width: 24px; height: 1px; background: var(--primary); }
+h1 { font-family: var(--display); font-size: clamp(34px, 4vw, 46px); font-weight: 600; letter-spacing: -0.022em; line-height: 1.1; margin-bottom: 14px; }
+.sub { font-style: italic; color: #8d8a82; font-size: 17px; line-height: 1.5; margin: 0 auto; max-width: 660px; }
+.rule { height: 1px; background: var(--border); margin: 32px 0 28px; }
+.sec-h { font-family: var(--display); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: #a39d92; margin: 0 0 16px; font-weight: 600; }
+
+.cols { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; align-items: start; }
+@media (max-width: 980px) { .cols { grid-template-columns: 1fr; } }
+
+.scatter-svg { width: 100%; height: auto; display: block; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.chart-legend { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; font-size: 12.5px; color: var(--ink-3); margin-top: 12px; font-family: var(--display); }
+.chart-legend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+
+.ranking-list { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.ranking-row { display: grid; grid-template-columns: 32px 1fr auto; align-items: center; padding: 14px 18px; border-top: 1px solid var(--border-soft); gap: 12px; }
+.ranking-row:first-child { border-top: 0; }
+.ranking-row .rk { font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--primary); }
+.ranking-row .nm { font-weight: 600; color: var(--ink); }
+.ranking-row .sub-info { font-size: 12px; color: var(--ink-3); margin-top: 2px; }
+.ranking-row .meta { font-family: var(--display); font-size: 12px; color: var(--ink-3); text-align: right; }
+
+.exp-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+.exp-table thead th { background: var(--ink); color: white; text-align: left; font-weight: 600; font-size: 12.5px; padding: 14px 16px; }
+.exp-table tbody td { padding: 12px 16px; border-top: 1px solid var(--border-soft); font-variant-numeric: tabular-nums; }
+.exp-table tbody tr:first-child td { border-top: 0; }
+.empty-experiments { padding: 24px; text-align: center; color: var(--ink-3); font-style: italic; font-size: 14px; background: var(--card); border: 1px dashed var(--border); border-radius: 12px; }
+
+.foot { margin-top: 24px; padding-top: 16px; border-top: 1px solid var(--border-soft); font-family: var(--mono); font-size: 12px; color: var(--ink-4); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+<div class="frame">
+<div class="frame-inner">
+
+  <div class="brand-mark">{{BRAND_NAME}}</div>
+
+  <div class="head">
+    <div class="eyebrow">{{PAGE_TITLE}}</div>
+    <h1>What to test next, based on the model.</h1>
+    <p class="sub">Each channel plotted by current spend (x) against modeled uncertainty (y). Top-right quadrant is where the next lift test moves the most signal — high spend, high uncertainty.</p>
+  </div>
+
+  <div class="rule"></div>
+
+  <div class="cols">
+    <div>
+      <p class="sec-h">Last {{START_DATE}} → {{END_DATE}} · Spend × Uncertainty</p>
+      <div><svg class="scatter-svg" id="scatter" viewBox="0 0 600 400" preserveAspectRatio="xMidYMid meet"></svg></div>
+      <div class="chart-legend">
+        <span><span class="dot" style="background: var(--primary)"></span>Priority to test (high spend × high IQR)</span>
+        <span><span class="dot" style="background: var(--muted)"></span>Other channel</span>
+      </div>
+    </div>
+    <div>
+      <p class="sec-h">Priority channels to test</p>
+      <div class="ranking-list" id="ranking"></div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+
+  <p class="sec-h">Recent lift tests</p>
+  <div id="experiments-wrap"></div>
+
+  <div class="foot">
+    <span>{{KPI_NAME}} model · {{START_DATE}} → {{END_DATE}} · refreshed {{MODEL_END_DATE}}</span>
+    <span>Powered by the Recast API · <a href="https://research.getrecast.com/report-template-library/" style="color: inherit;">Reports Library</a></span>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+window.REAL_DATA = {{REAL_DATA_JSON}};
+
+const fmtMoney = v => v == null ? "—" : (Math.abs(v) >= 1e6 ? "$" + (v/1e6).toFixed(2) + "M" : (Math.abs(v) >= 1e3 ? "$" + Math.round(v/1e3) + "K" : "$" + Math.round(v)));
+
+const channels = window.REAL_DATA.channels || [];
+const experiments = window.REAL_DATA.experiments || [];
+const thresholds = window.REAL_DATA.thresholds || {};
+
+// Scatter plot
+const svg = document.getElementById("scatter");
+const NS = "http://www.w3.org/2000/svg";
+const W = 600, H = 400, padL = 60, padR = 30, padT = 20, padB = 50;
+const chartW = W - padL - padR, chartH = H - padT - padB;
+const maxSpend = Math.max(...channels.map(c => c.spend), 1);
+const maxIqr = Math.max(...channels.map(c => c.iqr), 1);
+const sx = v => padL + (v / maxSpend) * chartW;
+const sy = v => H - padB - (v / maxIqr) * chartH;
+
+// Median lines
+const spMed = thresholds.spend_median || 0;
+const iqrMed = thresholds.iqr_median || 0;
+const vLine = document.createElementNS(NS, "line");
+vLine.setAttribute("x1", sx(spMed)); vLine.setAttribute("x2", sx(spMed));
+vLine.setAttribute("y1", padT); vLine.setAttribute("y2", H - padB);
+vLine.setAttribute("stroke", "#d6d2c7"); vLine.setAttribute("stroke-dasharray", "3 4"); vLine.setAttribute("stroke-width", "1");
+svg.appendChild(vLine);
+const hLine = document.createElementNS(NS, "line");
+hLine.setAttribute("x1", padL); hLine.setAttribute("x2", W - padR);
+hLine.setAttribute("y1", sy(iqrMed)); hLine.setAttribute("y2", sy(iqrMed));
+hLine.setAttribute("stroke", "#d6d2c7"); hLine.setAttribute("stroke-dasharray", "3 4"); hLine.setAttribute("stroke-width", "1");
+svg.appendChild(hLine);
+
+// Highlight top-right (priority) quadrant
+const quadRect = document.createElementNS(NS, "rect");
+quadRect.setAttribute("x", sx(spMed)); quadRect.setAttribute("y", padT);
+quadRect.setAttribute("width", sx(maxSpend) - sx(spMed)); quadRect.setAttribute("height", sy(iqrMed) - padT);
+quadRect.setAttribute("fill", "var(--primary)"); quadRect.setAttribute("fill-opacity", "0.06");
+svg.appendChild(quadRect);
+
+// Axes
+const xAxis = document.createElementNS(NS, "line");
+xAxis.setAttribute("x1", padL); xAxis.setAttribute("x2", W - padR);
+xAxis.setAttribute("y1", H - padB); xAxis.setAttribute("y2", H - padB);
+xAxis.setAttribute("stroke", "#161614"); xAxis.setAttribute("stroke-width", "1");
+svg.appendChild(xAxis);
+const yAxis = document.createElementNS(NS, "line");
+yAxis.setAttribute("x1", padL); yAxis.setAttribute("x2", padL);
+yAxis.setAttribute("y1", padT); yAxis.setAttribute("y2", H - padB);
+yAxis.setAttribute("stroke", "#161614"); yAxis.setAttribute("stroke-width", "1");
+svg.appendChild(yAxis);
+
+// Axis labels
+function axisLabel(x, y, text, anchor) {
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", x); t.setAttribute("y", y);
+  t.setAttribute("text-anchor", anchor || "start");
+  t.setAttribute("font-family", "Barlow"); t.setAttribute("font-size", "11"); t.setAttribute("fill", "#9a958d");
+  t.textContent = text;
+  return t;
+}
+svg.appendChild(axisLabel(padL, H - 10, "Spend →", "start"));
+const yLab = axisLabel(20, padT + chartH/2, "Uncertainty (IQR) →", "middle");
+yLab.setAttribute("transform", `rotate(-90 20 ${padT + chartH/2})`);
+svg.appendChild(yLab);
+
+// Points
+channels.forEach(c => {
+  const cx = sx(c.spend), cy = sy(c.iqr);
+  const r = Math.max(5, Math.min(14, Math.sqrt(c.spend / maxSpend) * 14));
+  const circle = document.createElementNS(NS, "circle");
+  circle.setAttribute("cx", cx); circle.setAttribute("cy", cy); circle.setAttribute("r", r);
+  circle.setAttribute("fill", c.candidate ? "var(--primary)" : "var(--muted)");
+  circle.setAttribute("opacity", c.candidate ? "0.95" : "0.55");
+  svg.appendChild(circle);
+  const t = document.createElementNS(NS, "text");
+  t.setAttribute("x", cx + r + 4); t.setAttribute("y", cy + 3);
+  t.setAttribute("font-family", "Inter"); t.setAttribute("font-size", "10");
+  t.setAttribute("fill", c.candidate ? "#161614" : "#9a958d");
+  t.textContent = c.label || c.channel;
+  svg.appendChild(t);
+});
+
+// Ranking list
+const ranking = document.getElementById("ranking");
+const sortedCandidates = channels.filter(c => c.candidate).sort((a, b) => a.rank - b.rank);
+if (sortedCandidates.length === 0) {
+  ranking.innerHTML = '<div style="padding: 24px; text-align: center; color: var(--ink-3); font-style: italic;">No candidates above the median thresholds. Increase spend or reduce uncertainty across the portfolio.</div>';
+} else {
+  ranking.innerHTML = sortedCandidates.map(c => `
+    <div class="ranking-row">
+      <div class="rk">${c.rank}</div>
+      <div>
+        <div class="nm">${c.label || c.channel}</div>
+        <div class="sub-info">Spend ${fmtMoney(c.spend)} · IQR ${fmtMoney(c.iqr)}</div>
+      </div>
+      <div class="meta">${(c.relative_iqr * 100).toFixed(0)}% rel. IQR</div>
+    </div>
+  `).join("");
+}
+
+// Experiments
+const expWrap = document.getElementById("experiments-wrap");
+if (experiments.length === 0) {
+  expWrap.innerHTML = `
+    <div class="empty-experiments">
+      No experiments loaded. Add an experiments.csv (columns: channel, label, test_type, window, measured, modeled, outcome, note) and point your config at it via "experiments_csv" to surface prior lift test history here.
+    </div>
+  `;
+} else {
+  expWrap.innerHTML = `
+    <table class="exp-table">
+      <thead>
+        <tr><th>#</th><th>Channel</th><th>Test type</th><th>Window</th><th>Measured</th><th>Modeled</th><th>Outcome</th></tr>
+      </thead>
+      <tbody>
+        ${experiments.map(e => `
+          <tr>
+            <td>${e.order}</td>
+            <td>${e.label}</td>
+            <td>${e.test_type}</td>
+            <td>${e.window}</td>
+            <td>${e.measured}</td>
+            <td>${e.modeled}</td>
+            <td>${e.outcome}</td>
+          </tr>
+        `).join("")}
+      </tbody>
+    </table>
+  `;
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,2693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{BRAND_NAME}} {{BRAND_TAG}} · Insights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  /* Theme */
+  --bg: #0B0D14;
+  --bg-deep: #07090F;
+  --card: #15181F;
+  --card-alt: #1B1E27;
+  --card-2: #1F2230;
+  --border: rgba(255,255,255,0.07);
+  --border-strong: rgba(255,255,255,0.12);
+  --border-soft: rgba(255,255,255,0.04);
+  --ink: #E8E9EE;
+  --ink-2: #B4B7C4;
+  --ink-3: #9CA0AE;
+  --ink-4: #6E7281;
+  --ink-5: #4B4F5C;
+  --violet: #9D8FFF;
+  --violet-mid: #7161EF;
+  --violet-light: #B7A8FF;
+  --violet-pale: #C9BEFF;
+  --violet-paler: #DBD3FF;
+  --violet-bg: rgba(157,143,255,0.10);
+  --violet-bg-strong: rgba(157,143,255,0.18);
+  --tan: #C9B59A;
+  --green: #4ADE80;
+  --green-bg: rgba(74,222,128,0.14);
+  --amber: #FBBF24;
+  --amber-bg: rgba(251,191,36,0.14);
+  --red: #F87171;
+  --red-bg: rgba(248,113,113,0.14);
+  --coral: #FB7185;
+  --grid: rgba(255,255,255,0.06);
+  --grid-strong: rgba(255,255,255,0.10);
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  --radius: 10px;
+  --radius-lg: 14px;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+
+/* ---------- top bar (premium, dark, textured) ---------- */
+.topbar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 14px 28px;
+  background: linear-gradient(180deg, #0E1019 0%, #0B0D14 100%);
+  border-bottom: 1px solid var(--border-strong);
+  box-shadow: 0 1px 0 rgba(157,143,255,0.05), 0 12px 36px -22px rgba(157,143,255,0.35);
+  position: sticky; top: 0; z-index: 50;
+  overflow: hidden;
+}
+.topbar-bg {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 16% 50%, rgba(157,143,255,0.12) 0%, transparent 26%),
+    radial-gradient(circle at 84% 50%, rgba(113,97,239,0.08) 0%, transparent 28%),
+    radial-gradient(circle at 1px 1px, rgba(255,255,255,0.05) 1px, transparent 1.5px);
+  background-size: auto, auto, 22px 22px;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+}
+.topbar-bg::after {
+  content: ""; position: absolute; left: -20%; top: -50%;
+  width: 60%; height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(157,143,255,0.12), transparent);
+  filter: blur(20px);
+  transform: skewX(-12deg);
+  animation: topbarSweep 18s linear infinite;
+}
+@keyframes topbarSweep {
+  0% { transform: translateX(-30%) skewX(-12deg); }
+  100% { transform: translateX(220%) skewX(-12deg); }
+}
+.topbar > *:not(.topbar-bg) { position: relative; z-index: 1; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-icon { height: 36px; width: auto; display: block; flex-shrink: 0; filter: drop-shadow(0 3px 10px rgba(113,97,239,0.4)); }
+.brand-text {
+  display: flex; flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+}
+.brand-name {
+  font-family: var(--sans);
+  font-size: 15px; font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+.brand-tag {
+  font-family: var(--sans);
+  font-size: 10px; font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: var(--ink-3);
+  margin-top: 3px;
+}
+.app-title {
+  font-family: 'Barlow', var(--sans);
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+  text-align: center;
+  margin: 0;
+  white-space: nowrap;
+}
+.user-area { display: flex; justify-content: flex-end; }
+.user-pill {
+  display: inline-flex; align-items: center; gap: 9px;
+  padding: 5px 14px 5px 5px;
+  border: 1px solid var(--border);
+  background: transparent;
+  border-radius: 100px;
+  font-family: var(--sans);
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+.user-pill:hover { border-color: var(--border-strong); color: var(--ink); background: var(--card-alt); }
+.user-avatar {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, {{PRIMARY_COLOR}} 0%, {{ACCENT_COLOR}} 100%);
+  color: #fff;
+  font-size: 10.5px; font-weight: 600;
+  letter-spacing: 0.04em;
+  display: inline-flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.user-email { font-weight: 500; }
+
+@media (max-width: 900px) {
+  .topbar { grid-template-columns: auto 1fr auto; padding: 12px 18px; gap: 12px; }
+  .app-title { font-size: 16px; }
+  .brand-icon { height: 32px; width: 32px; }
+  .brand-name { font-size: 14px; }
+  .brand-tag { font-size: 10px; }
+  .user-email { display: none; }
+}
+
+/* ---------- layout ---------- */
+.layout { display: grid; grid-template-columns: 240px 1fr; min-height: calc(100vh - 80px); }
+.sidebar {
+  background: var(--card);
+  border-right: 1px solid var(--border);
+  padding: 24px 16px;
+  overflow-y: auto;
+}
+.nav-item {
+  display: block;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--ink-2);
+  text-decoration: none;
+  border-radius: 8px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.nav-item:hover { background: var(--card-alt); }
+.nav-item.active { background: var(--violet-bg); color: var(--violet); font-weight: 600; }
+.nav-group { margin-bottom: 4px; }
+.nav-group-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 8px 12px;
+  font-size: 14px; color: var(--ink-2); font-weight: 500;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.nav-group-header:hover { background: var(--card-alt); }
+.nav-group-header .chevron { font-size: 10px; color: var(--ink-4); transition: transform 0.15s ease; }
+.nav-group.open .chevron { transform: rotate(90deg); }
+.nav-sub { display: none; padding-left: 12px; margin-top: 2px; }
+.nav-group.open .nav-sub { display: block; }
+.nav-sub .nav-item { font-size: 13.5px; padding: 7px 12px; }
+
+main { padding: 32px 36px 80px; max-width: 1320px; }
+.page { display: none; }
+.page.active { display: block; }
+
+.page-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.page-title { font-family: 'Barlow', var(--sans); font-size: 24px; font-weight: 600; letter-spacing: -0.012em; color: var(--ink); }
+.page-sub { color: var(--ink-3); font-size: 14px; margin-top: 4px; max-width: 760px; }
+.date-pill {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 14px;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  user-select: none;
+}
+.date-pill:hover { border-color: var(--border-strong); }
+.date-pill.open { border-color: var(--violet); box-shadow: 0 0 0 3px rgba(157,143,255,0.12); }
+.date-pill .icon { color: var(--ink-3); }
+.date-pill .caret { color: var(--ink-3); margin-left: 6px; font-size: 11px; }
+.date-menu {
+  position: absolute; top: calc(100% + 6px); right: 0;
+  background: var(--card-2);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 4px;
+  min-width: 100%;
+  display: none;
+  z-index: 100;
+  box-shadow: 0 16px 40px -8px rgba(0,0,0,0.55);
+}
+.date-pill.open .date-menu { display: block; }
+.date-menu-item {
+  padding: 9px 14px;
+  border-radius: 6px;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink-2);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.date-menu-item:hover { background: var(--card-alt); color: var(--ink); }
+.date-menu-item.active { background: var(--violet-bg); color: var(--violet); font-weight: 600; }
+
+.headline {
+  font-family: 'Barlow', var(--sans);
+  font-size: 22px; font-weight: 500;
+  letter-spacing: -0.010em;
+  margin-bottom: 24px;
+  color: var(--ink-2);
+}
+.headline .num { color: var(--ink); font-weight: 600; }
+
+/* ---------- cards ---------- */
+.card-block {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.02);
+}
+.card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 18px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.card-title {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 15px; font-weight: 600; letter-spacing: -0.003em; color: var(--ink);
+}
+.card-title .info-i {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 16px; height: 16px;
+  border: 1px solid var(--ink-4); color: var(--ink-4);
+  border-radius: 50%; font-size: 10px; font-weight: 600;
+  cursor: help;
+}
+.download-btn {
+  padding: 7px 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+  color: var(--ink);
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.12s ease;
+}
+.download-btn:hover { background: var(--card-alt); border-color: var(--violet-pale); color: var(--violet); }
+
+/* ---------- summary tiles ---------- */
+.stat-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+.stat-tile {
+  padding: 18px 4px;
+  text-align: center;
+  border-right: 1px solid var(--border-soft);
+}
+.stat-tile:last-child { border-right: none; }
+.stat-val {
+  font-family: 'Barlow', var(--sans);
+  font-size: 26px; font-weight: 600;
+  letter-spacing: -0.018em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+.stat-label {
+  font-size: 13px; color: var(--ink-3);
+  margin-top: 6px;
+}
+.stat-delta {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 12px; font-weight: 600;
+  margin-top: 10px;
+}
+.stat-delta.up { background: var(--green-bg); color: var(--green); }
+.stat-delta.down { background: var(--red-bg); color: var(--red); }
+.stat-delta.flat { background: rgba(255,255,255,0.06); color: var(--ink-3); }
+.stat-sub {
+  font-size: 12px; color: var(--ink-4);
+  margin-top: 8px;
+}
+
+/* ---------- marketing effectiveness ---------- */
+.eff-controls { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+.checkbox-row { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; cursor: pointer; }
+.checkbox-row input { accent-color: var(--violet); width: 16px; height: 16px; }
+
+.eff-table { width: 100%; border-collapse: collapse; }
+.eff-table th {
+  text-align: left; padding: 10px 0;
+  font-size: 12px; font-weight: 600; color: var(--ink-3);
+  text-transform: uppercase; letter-spacing: 0.04em;
+  border-bottom: 1px solid var(--border);
+}
+.eff-table td { padding: 14px 0; border-bottom: 1px solid var(--border-soft); vertical-align: middle; }
+.eff-table tr:last-child td { border-bottom: none; }
+.eff-table .ch-cell { display: flex; align-items: center; gap: 10px; min-width: 180px; }
+.eff-table .swatch { width: 10px; height: 10px; border-radius: 2px; flex-shrink: 0; }
+.eff-table .ch-name { font-weight: 600; color: var(--ink); }
+.eff-table .spend-val { font-variant-numeric: tabular-nums; font-weight: 500; min-width: 60px; }
+.eff-table .spend-bar-wrap { display: inline-block; width: 240px; vertical-align: middle; margin-left: 16px; }
+.eff-table .spend-bar-track { height: 18px; background: var(--card-alt); border-radius: 3px; overflow: hidden; }
+.eff-table .spend-bar-fill { height: 100%; background: var(--ink-3); border-radius: 3px; }
+
+.perf-cell { min-width: 360px; }
+.perf-rows { display: flex; flex-direction: column; gap: 4px; }
+.perf-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+.perf-row .perf-label { width: 64px; color: var(--ink-3); font-weight: 500; }
+.perf-row .perf-bar-wrap { flex: 1; max-width: 300px; height: 18px; position: relative; }
+.perf-row .perf-bar {
+  position: absolute; left: 0; top: 50%; transform: translateY(-50%);
+  height: 12px; border-radius: 3px;
+}
+.perf-row.mroi .perf-bar { background: rgba(201,181,154,0.35); }
+.perf-row.roi .perf-bar { background: rgba(157,143,255,0.35); }
+.perf-row .perf-ci {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  height: 12px;
+  border-left: 1.5px solid var(--ink-2);
+  border-right: 1.5px solid var(--ink-2);
+}
+.perf-row .perf-ci::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%;
+  border-top: 1.5px solid var(--ink-2);
+}
+.perf-row .perf-mean-tick {
+  position: absolute; top: 50%; transform: translate(-50%, -50%);
+  width: 1.5px; height: 14px; background: var(--ink);
+}
+
+/* ---------- performance by channel (over/under) ---------- */
+.ou-grid { display: grid; grid-template-columns: 1fr 1px 1fr; gap: 32px; align-items: flex-start; }
+.ou-divider { background: var(--border-soft); width: 1px; height: 100%; }
+.ou-col h3 { text-align: center; font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.ou-col .ou-sub { text-align: center; font-size: 13px; color: var(--ink-3); margin-bottom: 18px; }
+.ou-badge {
+  display: flex; align-items: center; justify-content: center;
+  width: 56px; height: 56px; border-radius: 50%;
+  margin: 0 auto 12px;
+  color: white; font-size: 22px;
+}
+.ou-badge.up { background: var(--green); }
+.ou-badge.down { background: var(--red); }
+.ou-list { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; }
+.ou-item { display: grid; grid-template-columns: 150px 1fr 60px; gap: 14px; align-items: center; }
+.ou-item .ou-label { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); }
+.ou-item .ou-label .swatch { width: 10px; height: 10px; border-radius: 2px; }
+.ou-bar-wrap { height: 22px; background: var(--card-alt); border-radius: 3px; overflow: hidden; }
+.ou-bar { height: 100%; border-radius: 3px; }
+.ou-bar.up { background: var(--green); }
+.ou-bar.down { background: var(--red); }
+.ou-bar-wrap.up { background: rgba(45,125,70,0.10); }
+.ou-bar-wrap.down { background: rgba(184,50,50,0.10); }
+.ou-val { font-size: 13px; font-variant-numeric: tabular-nums; font-weight: 600; text-align: right; }
+.ou-val.up { color: var(--green); }
+.ou-val.down { color: var(--red); }
+
+/* ---------- contribution waterfall ---------- */
+.waterfall-svg { width: 100%; height: 400px; display: block; }
+
+/* ---------- simple chart cards ---------- */
+.chart-svg { width: 100%; height: 320px; display: block; }
+.chart-svg.tall { height: 380px; }
+.chart-svg.short { height: 260px; }
+
+.tab-row { display: flex; gap: 24px; border-bottom: 1px solid var(--border-soft); margin-bottom: 18px; }
+.tab-row .tab-item {
+  padding: 10px 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-3);
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.tab-row .tab-item.active { color: var(--ink); border-bottom-color: var(--violet); font-weight: 600; }
+
+/* ---------- channel detail page ---------- */
+.channel-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.channel-stat { padding: 18px 22px; border-right: 1px solid var(--border-soft); }
+.channel-stat:last-child { border-right: none; }
+.channel-stat .label { font-size: 13px; color: var(--ink-3); margin-bottom: 6px; }
+.channel-stat .val { font-family: 'Barlow', var(--sans); font-size: 26px; font-weight: 600; letter-spacing: -0.018em; color: var(--ink); }
+.channel-stat .delta { margin-top: 8px; }
+
+.sat-table { width: 100%; border-collapse: collapse; }
+.sat-table th {
+  text-align: right; padding: 10px 14px; font-size: 12px; color: var(--ink-3); font-weight: 600;
+  background: var(--card-alt); border-bottom: 1px solid var(--border);
+}
+.sat-table th:first-child { text-align: left; }
+.sat-table td {
+  padding: 12px 14px; font-size: 14px; text-align: right;
+  font-variant-numeric: tabular-nums; border-bottom: 1px solid var(--border-soft);
+}
+.sat-table td:first-child { text-align: left; color: var(--ink-3); }
+.sat-table tr.highlight td { background: var(--violet-bg); color: var(--violet); font-weight: 600; }
+.sat-table tr.highlight td:first-child { color: var(--violet); }
+
+/* ---------- backtest tabs ---------- */
+.backtest-tabs { display: flex; gap: 0; margin-bottom: 18px; border-bottom: 1px solid var(--border-soft); }
+.backtest-tab {
+  padding: 14px 20px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+}
+.backtest-tab .bt-title { font-size: 15px; font-weight: 600; color: var(--ink); }
+.backtest-tab .bt-err { font-size: 12px; color: var(--ink-3); margin-top: 2px; display: inline-flex; align-items: center; gap: 4px; }
+.backtest-tab.active { border-bottom-color: var(--violet); }
+.backtest-tab.active .bt-title { color: var(--violet); }
+.backtest-tab:not(.active) { opacity: 0.6; }
+
+/* ---------- experiments ---------- */
+.exp-table { width: 100%; border-collapse: collapse; }
+.exp-table th, .exp-table td { padding: 14px 16px; text-align: left; }
+.exp-table thead { background: var(--card-alt); }
+.exp-table th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-3); font-weight: 600; border-bottom: 1px solid var(--border); }
+.exp-table td { border-bottom: 1px solid var(--border-soft); font-size: 14px; }
+.exp-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+.exp-status {
+  display: inline-block; padding: 3px 10px; border-radius: 100px;
+  font-size: 11px; font-weight: 600;
+}
+.exp-status.sig { background: var(--green-bg); color: var(--green); }
+.exp-status.notsig { background: var(--amber-bg); color: var(--amber); }
+
+/* ---------- spikes table ---------- */
+.spikes-table { width: 100%; border-collapse: collapse; }
+.spikes-table th, .spikes-table td { padding: 12px 16px; }
+.spikes-table thead th { background: var(--card-alt); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; color: var(--ink-3); text-align: left; border-bottom: 1px solid var(--border); }
+.spikes-table thead th.num { text-align: right; }
+.spikes-table td { font-size: 14px; border-bottom: 1px solid var(--border-soft); }
+.spikes-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ---------- context summary blocks ---------- */
+.context-block { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 22px 0; border-bottom: 1px solid var(--border-soft); }
+.context-block:last-child { border-bottom: none; }
+.context-label { font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+.context-bar-chart { height: 140px; }
+.context-effect-rows { display: flex; flex-direction: column; gap: 18px; }
+.context-effect-row { font-size: 13px; }
+.context-effect-row .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.context-effect-row .legend-dot.mkt { background: var(--coral); }
+.context-effect-row .legend-dot.base { background: var(--ink-2); }
+.context-effect-row .lbl { color: var(--ink-3); }
+.context-effect-row .body { color: var(--ink); margin-top: 4px; }
+.context-effect-row .vals { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+.context-effect-row .val-chip {
+  padding: 6px 14px; border-radius: 6px;
+  font-size: 16px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.context-effect-row .val-chip.pos { background: var(--green-bg); color: var(--green); }
+.context-effect-row .val-chip.neg { background: var(--red-bg); color: var(--red); }
+.context-effect-row .between { color: var(--ink-3); }
+
+/* ---------- prior vs posterior ---------- */
+.pvp-actions { display: flex; gap: 10px; margin-bottom: 22px; }
+.pvp-btn-primary {
+  padding: 10px 18px;
+  background: var(--coral);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+.pvp-btn-secondary {
+  padding: 10px 18px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px; font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* ---------- data concerns, configuration placeholders kept simple ---------- */
+
+footer { text-align: center; font-size: 12px; color: var(--ink-4); margin-top: 60px; font-family: var(--mono); padding-bottom: 20px; }
+.data-unavailable{display:flex;min-height:220px;align-items:center;justify-content:center;flex-direction:column;gap:8px;border:1px dashed rgba(255,255,255,.18);border-radius:8px;background:rgba(255,255,255,.03);color:#B4B7C4;font:14px system-ui,sans-serif;text-align:center;padding:24px}.data-unavailable strong{color:#E8E9EE;font-size:15px}.data-unavailable span{max-width:560px}</style>
+<script>window.REAL_DATA = {{REAL_DATA_JSON}};</script>
+</head>
+<body>
+
+<!-- ============== TOP BAR ============== -->
+<div class="topbar">
+  <div class="topbar-bg" aria-hidden="true"></div>
+  <div class="brand">
+    {{LOGO_SVG}}
+    <div class="brand-text">
+      <div class="brand-name">{{BRAND_NAME}}</div>
+      <div class="brand-tag">{{BRAND_TAG}}</div>
+    </div>
+  </div>
+  <h1 class="app-title">{{PAGE_TITLE}}</h1>
+  <div class="user-area">
+    <button class="user-pill" type="button">
+      <span class="user-avatar">{{USER_INITIALS}}</span>
+      <span class="user-email">{{USER_NAME}}</span>
+    </button>
+  </div>
+</div>
+
+<!-- ============== LAYOUT ============== -->
+<div class="layout">
+  <aside class="sidebar">
+    <a class="nav-item active" data-page="overview" href="#overview">Overview</a>
+    <div class="nav-group open" data-group="channels">
+      <div class="nav-group-header"><span>Channels</span><span class="chevron">▸</span></div>
+      <div class="nav-sub">
+        <a class="nav-item" data-page="channels-all" href="#channels-all">All Channels</a>
+        <a class="nav-item" data-page="ch-influencers" href="#ch-influencers">influencers</a>
+        <a class="nav-item" data-page="ch-linear_tv" href="#ch-linear_tv">linear_tv</a>
+        <a class="nav-item" data-page="ch-mailers" href="#ch-mailers">mailers</a>
+        <a class="nav-item" data-page="ch-meta_prospecting" href="#ch-meta_prospecting">meta_prospecting</a>
+        <a class="nav-item" data-page="ch-meta_retargeting" href="#ch-meta_retargeting">meta_retargeting</a>
+        <a class="nav-item" data-page="ch-podcast" href="#ch-podcast">podcast</a>
+        <a class="nav-item" data-page="ch-search_branded" href="#ch-search_branded">search_branded ▼</a>
+        <a class="nav-item" data-page="ch-search_non_branded" href="#ch-search_non_branded">search_non_branded</a>
+      </div>
+    </div>
+    <div class="nav-group" data-group="bsc">
+      <div class="nav-group-header"><span>Baseline, Spikes, and Context Summary</span><span class="chevron">▸</span></div>
+      <div class="nav-sub">
+        <a class="nav-item" data-page="baseline" href="#baseline">Baseline</a>
+        <a class="nav-item" data-page="spikes" href="#spikes">Spikes</a>
+        <a class="nav-item" data-page="context" href="#context">Context Summary</a>
+      </div>
+    </div>
+    <a class="nav-item" data-page="backtests" href="#backtests">Backtests</a>
+    <a class="nav-item" data-page="pvp" href="#pvp">Prior vs Posterior</a>
+    <a class="nav-item" data-page="experiments" href="#experiments">Experiments</a>
+  </aside>
+
+  <main>
+
+    <!-- ============== OVERVIEW ============== -->
+    <section class="page active" id="page-overview">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">Overview</h1>
+        </div>
+        <div class="date-pill" id="dp-overview" data-target="overview">
+          <span class="icon">📅</span>
+          <span class="dp-label">Last 7 days ({{PERIOD_START_7D}} → {{MODEL_END_DATE}})</span>
+          <span class="caret">▾</span>
+          <div class="date-menu" role="menu"></div>
+        </div>
+      </div>
+
+      <h2 class="headline">You spent <span class="num">$293k</span> with a <span class="num">4.4×</span> paid ROI over the last 7 days</h2>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Outcome & ROI</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-tile">
+            <div class="stat-val">$967k</div>
+            <div class="stat-label">Baseline + Spikes Outcome</div>
+            <div class="stat-delta flat">▬ 0% from last week</div>
+            <div class="stat-sub">↗ 17% from last year</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val">$1.23M</div>
+            <div class="stat-label">Paid Outcome</div>
+            <div class="stat-delta up">▲ 8% from last week</div>
+            <div class="stat-sub">↗ 52% from last year</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val">$2.21M</div>
+            <div class="stat-label">Total Outcome</div>
+            <div class="stat-delta up">▲ 5% from last week</div>
+            <div class="stat-sub">↗ 34% from last year</div>
+          </div>
+        </div>
+        <div class="stat-row" style="margin-top: 12px; border-top: 1px solid var(--border-soft); padding-top: 12px;">
+          <div class="stat-tile">
+            <div class="stat-val">$293k</div>
+            <div class="stat-label">Total Spend</div>
+            <div class="stat-delta up">▲ 18% from last week</div>
+            <div class="stat-sub">↗ 33% from last year</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val">4.4×</div>
+            <div class="stat-label">Paid ROI</div>
+            <div class="stat-delta down">▼ −6% from last week</div>
+            <div class="stat-sub">↗ 14% from last year</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-val">7.5×</div>
+            <div class="stat-label">Blended ROI</div>
+            <div class="stat-delta down">▼ −11% from last week</div>
+            <div class="stat-sub">↗ 1% from last year</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Marketing Effectiveness</div>
+        </div>
+        <table class="eff-table" id="eff-table"></table>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Performance by Channel</div>
+        </div>
+        <div class="ou-grid">
+          <div class="ou-col">
+            <div class="ou-badge up">↑</div>
+            <h3>Overperformance</h3>
+            <div class="ou-sub">vs. share of spend</div>
+            <div class="ou-list" id="ou-over"></div>
+          </div>
+          <div class="ou-divider"></div>
+          <div class="ou-col">
+            <div class="ou-badge down">↓</div>
+            <h3>Underperformance</h3>
+            <div class="ou-sub">vs. share of spend</div>
+            <div class="ou-list" id="ou-under"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Direct Contribution by Channel</div>
+        </div>
+        <svg class="waterfall-svg" id="waterfall" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <!-- ============== ALL CHANNELS ============== -->
+    <section class="page" id="page-channels-all">
+      <div class="page-head"><h1 class="page-title">All Channels</h1></div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Spend Summary</div>
+        </div>
+        <div class="tab-row" data-tab="spendSummary">
+          <div class="tab-item active" data-value="weekly">Weekly</div>
+          <div class="tab-item" data-value="monthly">Monthly</div>
+        </div>
+        <div class="card-block" style="margin: 0; box-shadow: none; padding: 14px 0; border: none;">
+          <div class="card-head" style="padding-top: 0;">
+            <div class="card-title">Performance by Week</div>
+          </div>
+          <svg class="chart-svg tall" id="weekly-spend-kpi" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Spend per Channel</div>
+        </div>
+        <svg class="chart-svg tall" id="spend-per-channel" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Saturation by Channel</div>
+        </div>
+        <div class="tab-row" data-tab="satMetric">
+          <div class="tab-item active" data-value="impact">Impact</div>
+          <div class="tab-item" data-value="roi">ROI</div>
+          <div class="tab-item" data-value="mroi">mROI</div>
+        </div>
+        <svg class="chart-svg tall" id="saturation-all" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Time Shift by Channel</div>
+        </div>
+        <svg class="chart-svg" id="timeshift-all" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Drivers of Lower Funnel Spend</div>
+        </div>
+        <div class="tab-row">
+          <div class="tab-item active">search_branded</div>
+        </div>
+        <svg class="chart-svg" id="lf-waterfall" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <!-- ============== INDIVIDUAL CHANNEL PAGES ============== -->
+    <!-- Generated dynamically by JS based on channel-detail template -->
+    <section class="page" id="page-channel-detail">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title" id="ch-title">influencers</h1>
+          <p class="page-sub" id="ch-headline">You spent $6.53k with a 4.3× paid ROI over the last 7 days</p>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Overview</div>
+          <div class="date-pill" id="dp-channel" data-target="channel">
+            <span class="icon">📅</span>
+            <span class="dp-label">Last 7 days ({{PERIOD_START_7D}} → {{MODEL_END_DATE}})</span>
+            <span class="caret">▾</span>
+            <div class="date-menu" role="menu"></div>
+          </div>
+        </div>
+        <div class="channel-stats" id="ch-stats"></div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Channel Saturation</div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start;">
+          <svg class="chart-svg" id="ch-saturation" preserveAspectRatio="xMidYMid meet"></svg>
+          <table class="sat-table" id="ch-sat-table"></table>
+        </div>
+        <div style="text-align: right; margin-top: 8px; font-size: 12px; color: var(--ink-3);"><span style="display:inline-block;width:10px;height:10px;background:var(--violet-paler);margin-right:6px;vertical-align:middle;border-radius:2px;"></span> Recent spend level</div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Historical Performance</div>
+        </div>
+        <div class="tab-row" data-tab="chHistorical">
+          <div class="tab-item active" data-value="roi">ROI</div>
+          <div class="tab-item" data-value="mroi">Marginal ROI</div>
+        </div>
+        <svg class="chart-svg tall" id="ch-historical" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Impact</div>
+        </div>
+        <div class="tab-row" data-tab="chImpact">
+          <div class="tab-item active" data-value="impact">Impact</div>
+          <div class="tab-item" data-value="shifted">Impact Shifted</div>
+        </div>
+        <svg class="chart-svg tall" id="ch-impact" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Time Shift</div>
+        </div>
+        <svg class="chart-svg" id="ch-timeshift" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <!-- ============== BASELINE ============== -->
+    <section class="page" id="page-baseline">
+      <div class="page-head"><h1 class="page-title">Baseline, Spikes, and Context Summary</h1></div>
+      <h2 class="page-title" style="font-size: 24px;">Baseline</h2>
+
+      <div class="tab-row" data-tab="baselineGran" style="margin: 14px 0 24px;">
+        <div class="tab-item active" data-value="monthly">Monthly</div>
+        <div class="tab-item" data-value="weekly">Weekly</div>
+        <div class="tab-item" data-value="daily">Daily</div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Summary Plot</div>
+        </div>
+        <svg class="chart-svg tall" id="baseline-summary" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Summary Plot with Spikes</div>
+        </div>
+        <svg class="chart-svg tall" id="baseline-spikes" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <!-- ============== SPIKES ============== -->
+    <section class="page" id="page-spikes">
+      <div class="page-head"><h1 class="page-title">Baseline, Spikes, and Context Summary</h1></div>
+      <h2 class="page-title" style="font-size: 24px;">Spikes</h2>
+
+      <div class="tab-row" data-tab="spikesView" style="margin: 14px 0 24px;">
+        <div class="tab-item active" data-value="individual">Individual</div>
+        <div class="tab-item" data-value="grouped">Grouped</div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Individual Spikes</div>
+        </div>
+        <svg class="chart-svg tall" id="spikes-chart" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head">
+          <div class="card-title">Spike Detail</div>
+        </div>
+        <table class="spikes-table" id="spikes-table"></table>
+      </div>
+    </section>
+
+    <!-- ============== CONTEXT SUMMARY ============== -->
+    <section class="page" id="page-context">
+      <div class="page-head"><h1 class="page-title">Baseline, Spikes, and Context Summary</h1></div>
+      <h2 class="page-title" style="font-size: 24px;">Context Summary</h2>
+
+      <div class="card-block">
+        <div class="card-head"><div class="card-title">Effect of Contextual Metrics</div></div>
+        <div id="context-effects"></div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head"><div class="card-title">Variable over Time</div></div>
+        <div class="tab-row" data-tab="contextVar"><div class="tab-item active" data-value="brand_awareness">brand_awareness</div><div class="tab-item" data-value="price">price</div></div>
+        <svg class="chart-svg tall" id="context-variable" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head"><div class="card-title">Effect over Time</div></div>
+        <svg class="chart-svg tall" id="context-effect-time" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <!-- ============== BACKTESTS ============== -->
+    <section class="page" id="page-backtests">
+      <div class="page-head">
+        <div>
+          <p class="page-sub">Evaluating {{BRAND_NAME}}'s Predictions</p>
+          <h1 class="page-title">Backtests</h1>
+        </div>
+      </div>
+
+      <div class="backtest-tabs">
+        <div class="backtest-tab active" data-value="11"><div class="bt-title">11 Days</div><div class="bt-err">📅 0.71% forecast error</div></div>
+        <div class="backtest-tab" data-value="32"><div class="bt-title">32 Days</div><div class="bt-err">📅 0.24% forecast error</div></div>
+        <div class="backtest-tab" data-value="60"><div class="bt-title">60 Days</div><div class="bt-err">📅 0.45% forecast error</div></div>
+        <div class="backtest-tab" data-value="186"><div class="bt-title">186 Days</div><div class="bt-err">📅 1.2% forecast error</div></div>
+        <div class="backtest-tab" data-value="fixed"><div class="bt-title">Fixed Configuration 30 days</div><div class="bt-err">📅 0.44% forecast error</div></div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head"><div class="card-title">Predicted vs. Actual Outcome</div></div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+          <div>
+            <div class="card-head"><div class="card-title" style="font-size: 15px;">Daily</div></div>
+            <svg class="chart-svg short" id="bt-daily" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+          <div>
+            <div class="card-head"><div class="card-title" style="font-size: 15px;">Cumulative</div></div>
+            <svg class="chart-svg short" id="bt-cumulative" preserveAspectRatio="xMidYMid meet"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head"><div class="card-title">Changes to Predictions</div></div>
+        <svg class="chart-svg tall" id="bt-changes" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <!-- ============== PRIOR VS POSTERIOR ============== -->
+    <section class="page" id="page-pvp">
+      <div class="page-head"><h1 class="page-title">Prior vs Posterior</h1></div>
+
+      <div class="card-block">
+        <div class="card-head"><div class="card-title">Average Time-Shifts Prior vs Posterior</div></div>
+        <svg class="chart-svg tall" id="pvp-shifts" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+
+      <div class="card-block">
+        <div class="card-head"><div class="card-title">Baseline Prior vs Posterior</div></div>
+        <svg class="chart-svg tall" id="pvp-baseline" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </section>
+
+    <!-- ============== EXPERIMENTS ============== -->
+    <section class="page" id="page-experiments">
+      <div class="page-head"><h1 class="page-title">Experiments</h1></div>
+      <p class="page-sub" style="margin-bottom: 18px;">This table shows configured experiment results when an experiments CSV or API experiment data is available.</p>
+      <p class="page-sub" style="margin-bottom: 22px;">The drop-downs beneath each row show {{BRAND_NAME}}'s point estimates and confidence intervals for these same channels after incorporating lift test information. These estimates combine the model's previous knowledge of channel performance with the information provided in the lift test.</p>
+
+      <div class="card-block" style="padding: 0; overflow: hidden;">
+        <table class="exp-table" id="exp-table"></table>
+      </div>
+    </section>
+
+    <footer>{{BRAND_NAME}} · {{KPI_NAME}} · last refresh {{MODEL_END_DATE}} · powered by Recast engine</footer>
+  </main>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+
+// Channel data — real numbers from Recast API for demo / {{KPI_NAME}}
+let CHANNELS = Array.from([]);
+
+// Over/under-performance (share of effect - share of spend)
+let OVER = Array.from([]);
+let UNDER = Array.from([]);
+
+// Direct contribution waterfall
+let WATERFALL = Array.from([]);
+
+// Saturation curve params per channel (Hill function)
+// hill(s) = rMax * s^n / (k^n + s^n). Calibrated so dot lands near current spend / current impact.
+let SATURATION = Array.from([]);
+
+// Time shift curves (CDF of impact realization over days)
+let TIMESHIFT = Array.from([]);
+
+// Lower funnel waterfall (search_branded drivers, last 7 days)
+let LF_WATERFALL = Array.from([]);
+
+// Channel detail dataset (deeper info per channel, current + historical synthesized)
+let CHANNEL_DETAIL = (window.REAL_DATA.channel_detail || {});
+
+// Spike data
+let SPIKES = Array.from([]);
+
+// Context vars
+let CONTEXT_VARS = Array.from([]);
+
+// Weekly time series (full history) — hydrated from REAL_DATA if present
+let WEEKLY_REAL = null;
+let MONTHLY_REAL = null;
+let SPIKES_GROUPED = null;
+let CURRENT_PERIOD = "overview_7d";
+let PERIOD_TABS = {
+  spendSummary: "weekly", // weekly | monthly
+  satMetric: "impact",    // impact | roi | mroi
+  backtestPeriod: "11",   // 11 | 32 | 60 | 186 | fixed
+  spikesView: "individual", // individual | grouped
+  spikesEffect: "daily",  // daily | cumulative
+  contextVar: "brand_awareness", // brand_awareness | price
+  chHistorical: "roi",    // roi | mroi
+  chImpact: "impact",     // impact | impact_shifted
+  baselineGran: "monthly", // monthly | weekly | daily
+};
+// Real saturation curve points per channel (discrete)
+let SATURATION_REAL = null;
+// Real shift curve points per channel (discrete)
+let SHIFT_REAL = null;
+// Real lower funnel rows
+let LF_REAL = null;
+// Backtest forecast errors per period
+let BACKTEST_SUMMARY = null;
+// Headline overview numbers
+let OVERVIEW_HEADLINES = null;
+
+// Experiments (sample data — Recast says "no experiments" but team asked to populate)
+const EXPERIMENTS = (window.REAL_DATA.experiments || []);
+
+// ============================================================
+// HYDRATE FROM REAL_DATA (Recast API pulls)
+// ============================================================
+(function hydrate() {
+  if (!window.REAL_DATA) return;
+  const R = window.REAL_DATA;
+  const colorMap = Object.fromEntries((R.channels || []).map(c => [c.key, c.color]));
+
+  // Channels: rebuild with real ROI / mROI / spend / CIs (overview_7d)
+  const roiRows = ((R.summaries || {}).overview_7d || {}).total_roi || [];
+  const mroiRows = ((R.summaries || {}).overview_7d || {}).direct_mroi || [];
+  const byCh = {};
+  roiRows.forEach(r => { byCh[r.channel] = byCh[r.channel] || {}; byCh[r.channel].roi = r; });
+  mroiRows.forEach(r => { byCh[r.channel] = byCh[r.channel] || {}; byCh[r.channel].mroi = r; });
+  const order = ["overall","meta_prospecting","linear_tv","mailers","meta_retargeting","podcast","search_non_branded","search_branded","influencers"];
+  CHANNELS = order.filter(k => byCh[k]).map(k => {
+    const r = byCh[k].roi || {};
+    const m = byCh[k].mroi || {};
+    return {
+      key: k,
+      label: k + (k === "search_branded" ? " ▼" : ""),
+      color: colorMap[k] || "#7161EF",
+      spend7d: +r.spend || 0,
+      roi: +r.mean || 0,
+      mroi: +m.mean || 0,
+      roi_ci: [+r["2.5%"] || 0, +r["97.5%"] || 0],
+      mroi_ci: [+m["2.5%"] || 0, +m["97.5%"] || 0],
+    };
+  });
+
+  // Over/Under split
+  const ou = R.over_under || [];
+  OVER = ou.filter(x => x.pct >= 0).slice(0, 5);
+  UNDER = ou.filter(x => x.pct < 0).sort((a,b) => b.pct - a.pct);
+
+  // Waterfall
+  if (R.waterfall) {
+    WATERFALL = R.waterfall.filter(w => !w.is_total).map(w => ({
+      label: w.label,
+      value: w.value,
+      color: w.color || "#7161EF",
+    }));
+  }
+
+  // Saturation: replace with real curves (discrete points)
+  if (R.saturation) {
+    SATURATION_REAL = R.saturation;  // keep raw for renderers that want it
+    // Use real curve points when available
+    SATURATION = Object.keys(R.saturation).map(k => {
+      const pts = R.saturation[k];
+      return { key: k, color: colorMap[k] || "#7161EF", points: pts, spend7d: (CHANNELS.find(c => c.key === k) || {}).spend7d || 0 };
+    });
+  }
+
+  if (R.shift_curves) {
+    SHIFT_REAL = R.shift_curves;
+    TIMESHIFT = Object.keys(R.shift_curves).map(k => ({
+      key: k, color: colorMap[k] || "#7161EF",
+      points: R.shift_curves[k],
+    }));
+  }
+
+  // Lower funnel waterfall — only spend_driven > 0 (Baseline + paid channels)
+  if (R.lower_funnel) {
+    LF_REAL = R.lower_funnel;
+    const greyMap = {Baseline: "#2B2F3B", intercept: "#2B2F3B", spikes: "#22252E"};
+    LF_WATERFALL = R.lower_funnel
+      .filter(r => Math.abs(r.spend_driven) > 0.5 || r.channel === "intercept")
+      .map(r => ({
+        label: r.channel === "intercept" ? "Baseline" : r.channel,
+        value: r.spend_driven,
+        color: greyMap[r.channel] || colorMap[r.channel] || "#6E7281",
+      }));
+  }
+
+  const detail = {};
+  CHANNELS.forEach(c => {
+    if (c.key === "overall") return;
+    const r = (((R.summaries || {}).overview_7d || {}).total_roi || []).find(x => x.channel === c.key) || {};
+    const m = (((R.summaries || {}).overview_7d || {}).direct_mroi || []).find(x => x.channel === c.key) || {};
+    const imp = (((R.summaries || {}).overview_7d || {}).direct_impact_shifted || []).find(x => x.channel === c.key) || {};
+    detail[c.key] = {
+      spend7d: +r.spend || 0,
+      impact: +imp.mean || 0,
+      roi: +r.mean || 0,
+      mroi: +m.mean || 0,
+      spend_d_wow: (CHANNEL_DETAIL[c.key] || {}).spend_d_wow || 0,
+      impact_d_wow: (CHANNEL_DETAIL[c.key] || {}).impact_d_wow || 0,
+      roi_d_wow: (CHANNEL_DETAIL[c.key] || {}).roi_d_wow || 0,
+      mroi_d_wow: (CHANNEL_DETAIL[c.key] || {}).mroi_d_wow || 0,
+      spend_d_yoy: (CHANNEL_DETAIL[c.key] || {}).spend_d_yoy || 0,
+      impact_d_yoy: (CHANNEL_DETAIL[c.key] || {}).impact_d_yoy || 0,
+      roi_d_yoy: (CHANNEL_DETAIL[c.key] || {}).roi_d_yoy || 0,
+      mroi_d_yoy: (CHANNEL_DETAIL[c.key] || {}).mroi_d_yoy || 0,
+    };
+  });
+  CHANNEL_DETAIL = detail;
+
+  // Spikes: replace with real cumulative-effects summary
+  if (R.spikes && R.spikes.length) {
+    SPIKES = R.spikes.map(s => ({
+      name: s.name, date: s.date,
+      mean: s.mean, ci25: s.p25, ci975: s.p975,
+      p025: s.p025, p50: s.p50, p75: s.p75,
+    }));
+  }
+
+  // Context vars (use real bounds from highlights)
+  if (R.context && R.context.length) {
+    CONTEXT_VARS = R.context.map(cv => {
+      const mkt_low = parseFloat((cv.marketing_effectiveness_change || {}).lower_bound);
+      const mkt_high = parseFloat((cv.marketing_effectiveness_change || {}).upper_bound);
+      const base_low = parseFloat((cv.baseline_effectiveness_change || {}).lower_bound);
+      const base_high = parseFloat((cv.baseline_effectiveness_change || {}).upper_bound);
+      return {
+        name: cv.name,
+        unit: cv.name === "price" ? "10% increase" : "5 percentage point increase",
+        mkt_low, mkt_high, base_low, base_high,
+        mkt_bar: (mkt_low + mkt_high) / 2,
+        base_bar: (base_low + base_high) / 2,
+      };
+    });
+  }
+
+  // Weekly time series
+  WEEKLY_REAL = R.weekly || null;
+  MONTHLY_REAL = R.monthly || null;
+  SPIKES_GROUPED = R.spikes_grouped || null;
+
+  // Overview headlines
+  OVERVIEW_HEADLINES = R.overviews || null;
+
+  // Backtests
+  BACKTEST_SUMMARY = R.backtest_summary || null;
+})();
+
+// ============================================================
+// HELPERS
+// ============================================================
+const NS = "http://www.w3.org/2000/svg";
+const fmt$ = (v, dec) => {
+  const abs = Math.abs(v);
+  if (abs >= 1e6) return "$" + (v/1e6).toFixed(dec ?? 2) + "M";
+  if (abs >= 1e3) return "$" + (v/1e3).toFixed(0) + "k";
+  return "$" + Math.round(v).toLocaleString();
+};
+const fmtX = v => v.toFixed(1) + "×";
+const fmtPct = v => (v >= 0 ? "" : "") + v.toFixed(1) + "%";
+const el = (tag, attrs = {}, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  return e;
+};
+const colorOf = (key) => (CHANNELS.find(c => c.key === key) || {}).color || "#7161EF";
+
+// ============================================================
+// ROUTING
+// ============================================================
+function route() {
+  let hash = location.hash.replace(/^#/, "") || "overview";
+  // channel detail pages
+  let target = hash;
+  let chKey = null;
+  if (hash.startsWith("ch-")) {
+    chKey = hash.slice(3);
+    target = "channel-detail";
+    renderChannelDetail(chKey);
+  }
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const node = document.getElementById("page-" + target);
+  if (node) node.classList.add("active");
+  document.querySelectorAll(".sidebar .nav-item").forEach(a => {
+    a.classList.toggle("active", a.dataset.page === hash);
+  });
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+document.querySelectorAll(".nav-group-header").forEach(h => {
+  h.addEventListener("click", () => h.parentElement.classList.toggle("open"));
+});
+
+// ============================================================
+// OVERVIEW — Marketing Effectiveness table
+// ============================================================
+function renderEffTable() {
+  const t = document.getElementById("eff-table");
+  const maxSpend = Math.max(...CHANNELS.map(c => c.spend7d));
+  const maxROI = Math.max(...CHANNELS.flatMap(c => [c.mroi_ci[1], c.roi_ci[1]])) * 1.05;
+  const ciRow = (label, mean, ci, cls) => {
+    const meanPct = (mean / maxROI) * 100;
+    const lo = (ci[0] / maxROI) * 100;
+    const hi = (ci[1] / maxROI) * 100;
+    return `
+      <div class="perf-row ${cls}">
+        <span class="perf-label">${label}: ${mean.toFixed(1)}</span>
+        <span class="perf-bar-wrap">
+          <span class="perf-bar" style="width:${meanPct}%"></span>
+          <span class="perf-ci" style="left:${lo}%;width:${Math.max(0.3, hi - lo)}%;"></span>
+        </span>
+      </div>`;
+  };
+  t.innerHTML = `
+    <thead><tr>
+      <th>Channel</th>
+      <th>Spend</th>
+      <th>Performance</th>
+    </tr></thead>
+    <tbody>
+      ${CHANNELS.map(c => {
+        const spendPct = (c.spend7d / maxSpend) * 100;
+        return `
+        <tr>
+          <td>
+            <div class="ch-cell">
+              <span class="swatch" style="background:${c.color}"></span>
+              <span class="ch-name">${c.label}</span>
+            </div>
+          </td>
+          <td>
+            <div style="display:flex;align-items:center;gap:14px;">
+              <span class="spend-val">$${c.spend7d < 1000 ? c.spend7d.toFixed(0) : (c.spend7d/1000).toFixed(0) + 'k'}</span>
+              <span class="spend-bar-wrap"><span class="spend-bar-track"><span class="spend-bar-fill" style="width:${spendPct}%"></span></span></span>
+            </div>
+          </td>
+          <td class="perf-cell">
+            <div class="perf-rows">
+              ${ciRow("mROI", c.mroi, c.mroi_ci, "mroi")}
+              ${ciRow("ROI", c.roi, c.roi_ci, "roi")}
+            </div>
+          </td>
+        </tr>`;
+      }).join("")}
+    </tbody>
+  `;
+}
+
+// ============================================================
+// OVERVIEW — over / under performance lists
+// ============================================================
+function renderOverUnder() {
+  const over = document.getElementById("ou-over");
+  const under = document.getElementById("ou-under");
+  const maxOver = Math.max(...OVER.map(o => Math.abs(o.pct)));
+  const maxUnder = Math.max(...UNDER.map(o => Math.abs(o.pct)));
+  over.innerHTML = OVER.map(o => `
+    <div class="ou-item">
+      <div class="ou-label"><span class="swatch" style="background:${o.color}"></span>${o.ch}</div>
+      <div class="ou-bar-wrap up"><div class="ou-bar up" style="width:${(Math.abs(o.pct)/maxOver)*100}%"></div></div>
+      <div class="ou-val up">${o.pct.toFixed(1)}%</div>
+    </div>
+  `).join("");
+  under.innerHTML = UNDER.map(o => `
+    <div class="ou-item">
+      <div class="ou-label"><span class="swatch" style="background:${o.color}"></span>${o.ch}</div>
+      <div class="ou-bar-wrap down"><div class="ou-bar down" style="width:${(Math.abs(o.pct)/maxUnder)*100}%"></div></div>
+      <div class="ou-val down">${o.pct.toFixed(1)}%</div>
+    </div>
+  `).join("");
+}
+
+// ============================================================
+// OVERVIEW — direct contribution waterfall
+// ============================================================
+function renderWaterfall() {
+  const svg = document.getElementById("waterfall");
+  const W = 1200, H = 440;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 78, padR = 30, padT = 70, padB = 110;
+  const chartH = H - padT - padB;
+  const total = WATERFALL.reduce((s, w) => s + w.value, 0);
+  const yMax = total * 1.06;
+  const sy = v => padT + chartH * (1 - v / yMax);
+  // grid
+  for (let g = 0; g <= 4; g++) {
+    const v = yMax * g / 4;
+    const y = sy(v);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+    svg.appendChild(el("text", { x: padL - 10, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, fmt$(v, 1)));
+  }
+  svg.appendChild(el("text", { x: 22, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 22, ${H/2})` }, "{{KPI_NAME}}"));
+
+  const items = WATERFALL.concat([{ label: "Total", value: total, color: "#E8E9EE", is_total: true }]);
+  const n = items.length;
+  const slotW = (W - padL - padR) / n;
+  const barW = slotW * 0.62;
+  const MIN_BAR_H = 28;
+  let running = 0;
+  // First pass: compute positions
+  const placed = items.map((w, i) => {
+    const isTotal = !!w.is_total;
+    const start = isTotal ? 0 : running;
+    const yTop = sy(start + w.value);
+    const yBot = sy(start);
+    const x = padL + i * slotW + (slotW - barW) / 2;
+    if (!isTotal) running += w.value;
+    return { w, i, x, yTop, yBot, barH: yBot - yTop, isTotal };
+  });
+  // Place labels: small bars get pushed up into stagger rows above
+  let staggerSlot = 0;
+  placed.forEach(p => {
+    const tx = p.x + barW/2;
+    const ty = H - padB + 22;
+    // bar
+    svg.appendChild(el("rect", { x: p.x, y: p.yTop, width: barW, height: Math.max(2, p.barH), fill: p.w.color, rx: 2 }));
+    // value label
+    let labelY;
+    if (p.barH < MIN_BAR_H) {
+      // alternate two stagger rows above chart
+      labelY = (staggerSlot % 2 === 0) ? padT - 14 : padT - 36;
+      staggerSlot++;
+      // leader line from bar top to label
+      svg.appendChild(el("line", {
+        x1: tx, y1: p.yTop - 2, x2: tx, y2: labelY + 6,
+        stroke: "#3F434F", "stroke-width": 1, "stroke-dasharray": "2,3",
+      }));
+    } else {
+      labelY = p.yTop - 8;
+    }
+    svg.appendChild(el("text", { x: tx, y: labelY, "text-anchor": "middle", "font-size": 12, fill: "#E8E9EE", "font-weight": 600 }, (p.w.value >= 0 ? "+" : "") + fmt$(p.w.value, 1)));
+    // x label
+    svg.appendChild(el("text", { x: tx, y: ty, "text-anchor": "end", "font-size": 11, fill: "#9CA0AE", transform: `rotate(-30, ${tx}, ${ty})` }, p.w.label));
+  });
+  // baseline
+  svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+}
+
+// ============================================================
+// ALL CHANNELS — weekly spend + KPI (synthesized 2-year time series)
+// ============================================================
+
+function seedWeekly() {
+  return (WEEKLY_REAL || []).map(d => ({
+    t: d.date ? new Date(d.date).getTime() : d.t,
+    total: d.total,
+    kpi: d.kpi,
+    spends: d.spends || {},
+    roi: d.roi,
+    blended_roi: d.blended_roi,
+  }));
+}
+let WEEKLY = seedWeekly();
+
+function renderWeeklySpendKpi() {
+  const svg = document.getElementById("weekly-spend-kpi");
+  const isMonthly = (PERIOD_TABS && PERIOD_TABS.spendSummary === "monthly");
+  const W = 1200, H = 380;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 96, padR = 108, padT = 24, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const source = isMonthly && MONTHLY_REAL ? MONTHLY_REAL : (WEEKLY_REAL || WEEKLY);
+  const series = source.map(d => ({
+    t: d.date ? new Date(d.date).getTime() : d.t,
+    total: d.total, kpi: d.kpi,
+    spends: d.spends || {},
+  }));
+  const maxSpend = Math.max(...series.map(d => d.total));
+  const maxKPI = Math.max(...series.map(d => d.kpi));
+  const sx = i => padL + (i / (series.length - 1)) * chartW;
+  const sy = v => padT + chartH * (1 - v / (maxKPI * 1.05));
+  const syR = v => padT + chartH * (1 - v / (maxSpend * 1.15));
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + chartH * (g / 4);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+  }
+  const barW = chartW / series.length * (isMonthly ? 0.5 : 0.7);
+  series.forEach((d, i) => {
+    svg.appendChild(el("rect", { x: sx(i) - barW/2, y: syR(d.total), width: barW, height: chartH - (syR(d.total) - padT), fill: "#BAE6FD", opacity: 0.85 }));
+  });
+  const linePts = series.map((d, i) => `${sx(i)},${sy(d.kpi)}`).join(" L ");
+  svg.appendChild(el("path", { d: `M ${linePts}`, fill: "none", stroke: "#F59E0B", "stroke-width": 2 }));
+  series.forEach((d, i) => svg.appendChild(el("circle", { cx: sx(i), cy: sy(d.kpi), r: 2.2, fill: "#F59E0B" })));
+  for (let g = 0; g <= 4; g++) {
+    const v = maxKPI * 1.05 * (1 - g/4);
+    svg.appendChild(el("text", { x: padL - 10, y: padT + chartH * (g/4) + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, fmt$(v, 1)));
+  }
+  for (let g = 0; g <= 4; g++) {
+    const v = maxSpend * 1.15 * (1 - g/4);
+    svg.appendChild(el("text", { x: W - padR + 10, y: padT + chartH * (g/4) + 4, "text-anchor": "start", "font-size": 11, fill: "#6E7281" }, fmt$(v, 0)));
+  }
+  svg.appendChild(el("text", { x: 28, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 28, ${H/2})` }, "{{KPI_NAME}}"));
+  svg.appendChild(el("text", { x: W - 22, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(90, ${W-22}, ${H/2})` }, isMonthly ? "Monthly Spend" : "Weekly Spend"));
+  [0, Math.floor(series.length / 3), Math.floor(2 * series.length / 3), series.length - 1].forEach(i => {
+    const d = new Date(series[i].t);
+    svg.appendChild(el("text", { x: sx(i), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, d.toLocaleDateString("en-US", { month: "short", year: "numeric" })));
+  });
+  // legend with bg pill
+  const lg = el("g", { transform: `translate(${W - 200}, 20)` });
+  lg.appendChild(el("rect", { x: -8, y: -6, width: 168, height: 44, fill: "#15181F", stroke: "rgba(255,255,255,0.07)", rx: 6 }));
+  lg.appendChild(el("rect", { x: 0, y: 1, width: 12, height: 4, fill: "#F59E0B", rx: 1 }));
+  lg.appendChild(el("text", { x: 18, y: 6, "font-size": 11, fill: "#B4B7C4" }, "{{KPI_NAME}}"));
+  lg.appendChild(el("rect", { x: 0, y: 19, width: 12, height: 10, fill: "#BAE6FD", rx: 1 }));
+  lg.appendChild(el("text", { x: 18, y: 28, "font-size": 11, fill: "#B4B7C4" }, isMonthly ? "Monthly Spend" : "Weekly Spend"));
+  svg.appendChild(lg);
+}
+
+// ============================================================
+// ALL CHANNELS — stacked spend per channel + ROI overlay
+// ============================================================
+function renderSpendPerChannel() {
+  const svg = document.getElementById("spend-per-channel");
+  const isMonthly = (PERIOD_TABS && PERIOD_TABS.spendSummary === "monthly");
+  const W = 1200, H = 380;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 96, padR = 220, padT = 24, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const source = isMonthly && MONTHLY_REAL ? MONTHLY_REAL : (WEEKLY_REAL || WEEKLY);
+  const series = source.map(d => ({
+    t: d.date ? new Date(d.date).getTime() : d.t,
+    total: d.total, kpi: d.kpi,
+    roi: d.roi, blended_roi: d.blended_roi,
+    spends: d.spends || {},
+  }));
+  const sx = i => padL + (i / (series.length - 1)) * chartW;
+  const maxStack = Math.max(...series.map(d => d.total));
+  const stackOrder = ["search_branded", "search_non_branded", "influencers", "mailers", "podcast", "meta_retargeting", "linear_tv", "meta_prospecting"];
+  series.forEach((d, i) => {
+    let cum = 0;
+    const x = sx(i);
+    const barW = chartW / series.length * (isMonthly ? 0.55 : 0.75);
+    stackOrder.forEach(k => {
+      const v = d.spends[k] || 0;
+      const ySection = padT + chartH * (1 - (cum + v) / (maxStack * 1.05));
+      const yTop = padT + chartH * (1 - cum / (maxStack * 1.05));
+      svg.appendChild(el("rect", { x: x - barW/2, y: ySection, width: barW, height: Math.max(0.5, yTop - ySection), fill: colorOf(k) || "#9CA0AE" }));
+      cum += v;
+    });
+  });
+  const maxRoi = Math.max(...series.map(d => Math.max(d.blended_roi || 0, d.roi || 0))) * 1.1 || 11;
+  const sy = v => padT + chartH * (1 - v / maxRoi);
+  const blended = series.map(d => d.blended_roi != null ? d.blended_roi : 0);
+  const paid = series.map(d => d.roi != null ? d.roi : 0);
+  const linePts = (arr) => arr.map((v, i) => `${sx(i)},${sy(v)}`).join(" L ");
+  svg.appendChild(el("path", { d: `M ${linePts(blended)}`, fill: "none", stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  svg.appendChild(el("path", { d: `M ${linePts(paid)}`, fill: "none", stroke: "#E8E9EE", "stroke-width": 1.5, "stroke-dasharray": "4,3" }));
+  for (let g = 0; g <= 4; g++) {
+    const v = maxStack * 1.05 * (1 - g/4);
+    svg.appendChild(el("text", { x: padL - 10, y: padT + chartH * (g/4) + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, fmt$(v, 0)));
+  }
+  for (let g = 0; g <= 4; g++) {
+    const v = maxRoi * (1 - g/4);
+    svg.appendChild(el("text", { x: W - padR + 10, y: padT + chartH * (g/4) + 4, "text-anchor": "start", "font-size": 11, fill: "#6E7281" }, v.toFixed(0)));
+  }
+  svg.appendChild(el("text", { x: 28, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 28, ${H/2})` }, "Spend"));
+  svg.appendChild(el("text", { x: W - padR + 56, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(90, ${W - padR + 56}, ${H/2})` }, "ROI"));
+  [0, Math.floor(series.length / 3), Math.floor(2 * series.length / 3), series.length - 1].forEach(i => {
+    const d = new Date(series[i].t);
+    svg.appendChild(el("text", { x: sx(i), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, d.toLocaleDateString("en-US", { month: "short", year: "numeric" })));
+  });
+  // legend with bg pill
+  const legendW = 200;
+  const lg = el("g", { transform: `translate(${W - legendW - 8}, 20)` });
+  lg.appendChild(el("rect", { x: -10, y: -8, width: legendW + 4, height: 196, fill: "#15181F", stroke: "rgba(255,255,255,0.07)", rx: 6 }));
+  let lgY = 0;
+  const lgItems = [
+    { color: "#E8E9EE", solid: true, label: "Blended ROI" },
+    { color: "#E8E9EE", solid: false, label: "Paid ROI" },
+    ...stackOrder.map(k => ({ color: colorOf(k), solid: true, label: k })),
+  ];
+  lgItems.forEach(it => {
+    if (it.label.endsWith("ROI")) {
+      lg.appendChild(el("line", { x1: 0, y1: lgY + 7, x2: 18, y2: lgY + 7, stroke: it.color, "stroke-width": 1.5, "stroke-dasharray": it.solid ? "none" : "3,2" }));
+    } else {
+      lg.appendChild(el("rect", { x: 0, y: lgY + 2, width: 14, height: 12, fill: it.color, rx: 2 }));
+    }
+    lg.appendChild(el("text", { x: 24, y: lgY + 11, "font-size": 11, fill: "#B4B7C4" }, it.label));
+    lgY += 18;
+  });
+  svg.appendChild(lg);
+}
+
+// ============================================================
+// ALL CHANNELS — saturation by channel (all curves)
+// ============================================================
+function renderSaturationAll() {
+  const svg = document.getElementById("saturation-all");
+  const metric = (PERIOD_TABS && PERIOD_TABS.satMetric) || "impact";
+  const NUM_DAYS = 7;
+  const W = 1200, H = 380;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 96, padR = 210, padT = 24, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+
+  // Build curves w/ per-day spend + chosen metric on Y axis
+  const metricVal = (p, m) => {
+    if (m === "impact") return (p.impact_direct || 0) / NUM_DAYS;
+    if (m === "roi") return p.roi_direct || 0;
+    if (m === "mroi") return p.__mroi || 0; // computed below
+    return 0;
+  };
+  let curves;
+  if (SATURATION_REAL) {
+    curves = Object.keys(SATURATION_REAL).map(k => {
+      const raw = SATURATION_REAL[k].slice().sort((a, b) => a.spend - b.spend);
+      // compute mroi as derivative of impact wrt spend
+      for (let i = 0; i < raw.length; i++) {
+        const prev = raw[i - 1], cur = raw[i], next = raw[i + 1];
+        if (prev && next) raw[i].__mroi = (next.impact_direct - prev.impact_direct) / (next.spend - prev.spend);
+        else if (next) raw[i].__mroi = (next.impact_direct - cur.impact_direct) / (next.spend - cur.spend);
+        else if (prev) raw[i].__mroi = (cur.impact_direct - prev.impact_direct) / (cur.spend - prev.spend);
+        else raw[i].__mroi = cur.roi_direct || 0;
+      }
+      return {
+        key: k,
+        color: ((window.REAL_DATA && (window.REAL_DATA.channels || []).find(c => c.key === k)) || {}).color || "#7161EF",
+        points: raw,
+      };
+    });
+  } else {
+    const hill = (s, k, rMax, n) => rMax * Math.pow(s, n) / (Math.pow(k, n) + Math.pow(s, n));
+    curves = SATURATION.map(c => {
+      const points = [];
+      for (let i = 0; i <= 60; i++) {
+        const s = 50000 * i / 60;
+        const imp = hill(s, c.k, c.rMax, c.n);
+        points.push({ spend: s, impact_direct: imp, roi_direct: s ? imp/s : 0, __mroi: s ? imp/s : 0 });
+      }
+      return { key: c.key, color: c.color, points };
+    });
+  }
+
+  // X axis: take 75th percentile of channel max spends so most curves span the chart
+  const maxPerDay = curves.map(c => Math.max(...c.points.map(p => p.spend / NUM_DAYS))).sort((a, b) => a - b);
+  const xMax = (maxPerDay[Math.floor(maxPerDay.length * 0.75)] || maxPerDay[maxPerDay.length - 1]) * 1.08;
+  // For Y axis: cap on metric values within visible X range, ignoring outlier mROI start values
+  const yMax = Math.max(0.001, Math.max(...curves.flatMap(c => {
+    const vals = c.points.filter(p => (p.spend / NUM_DAYS) <= xMax).map(p => metricVal(p, metric));
+    return vals.length ? vals : [0];
+  }))) * 1.10;
+  const sx = v => padL + (v / xMax) * chartW;
+  const sy = v => padT + chartH * (1 - v / yMax);
+
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + chartH * (g / 4);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+  }
+  svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  curves.forEach(c => {
+    // Split points: solid up to last in-range point; if data extends past xMax, line stops at xMax via clip
+    const inRange = c.points.filter(p => (p.spend / NUM_DAYS) <= xMax);
+    if (inRange.length) {
+      const pts = inRange.map(p => `${sx(p.spend / NUM_DAYS)},${sy(metricVal(p, metric))}`);
+      svg.appendChild(el("path", { d: "M " + pts.join(" L "), fill: "none", stroke: c.color, "stroke-width": 2 }));
+    }
+    // If channel max extends past xMax, draw a dashed extrapolation segment at the right edge
+    const lastInRange = inRange[inRange.length - 1];
+    const lastOverall = c.points[c.points.length - 1];
+    if (lastInRange && lastOverall && lastOverall.spend / NUM_DAYS > xMax) {
+      // Slope from last two in-range points → extrapolate to xMax
+      const prev = inRange[inRange.length - 2] || lastInRange;
+      const dx = (lastInRange.spend - prev.spend) / NUM_DAYS;
+      const dy = metricVal(lastInRange, metric) - metricVal(prev, metric);
+      const slope = dx ? dy / dx : 0;
+      const x0 = lastInRange.spend / NUM_DAYS;
+      const y0 = metricVal(lastInRange, metric);
+      const yAtMax = y0 + slope * (xMax - x0);
+      svg.appendChild(el("path", { d: `M ${sx(x0)},${sy(y0)} L ${sx(xMax)},${sy(Math.max(0, yAtMax))}`, fill: "none", stroke: c.color, "stroke-width": 2, opacity: 0.4, "stroke-dasharray": "4,3" }));
+    }
+  });
+  // y axis
+  const yFmt = metric === "impact" ? (v => fmt$(v, 0)) : (v => v.toFixed(1) + "×");
+  for (let g = 0; g <= 4; g++) {
+    const v = yMax * (1 - g/4);
+    svg.appendChild(el("text", { x: padL - 10, y: padT + chartH * (g/4) + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, yFmt(v)));
+  }
+  for (let g = 0; g <= 8; g++) {
+    const v = xMax * g / 8;
+    svg.appendChild(el("text", { x: sx(v), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, "$" + Math.round(v/1000) + "k"));
+  }
+  const yLabels = { impact: "Direct Impact / day", roi: "ROI", mroi: "Marginal ROI" };
+  svg.appendChild(el("text", { x: 28, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 28, ${H/2})` }, yLabels[metric] || "Direct Impact"));
+  svg.appendChild(el("text", { x: (padL + (W - padR))/2, y: H - 8, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE" }, "Spend Per Day"));
+  // legend
+  const lg = el("g", { transform: `translate(${W - 200}, 16)` });
+  lg.appendChild(el("rect", { x: -10, y: -10, width: 196, height: curves.length * 18 + 16, fill: "#15181F", stroke: "rgba(255,255,255,0.07)", rx: 6 }));
+  curves.forEach((c, i) => {
+    lg.appendChild(el("line", { x1: 0, y1: i * 18 + 7, x2: 22, y2: i * 18 + 7, stroke: c.color, "stroke-width": 2 }));
+    lg.appendChild(el("text", { x: 28, y: i * 18 + 11, "font-size": 11, fill: "#B4B7C4" }, c.key));
+  });
+  svg.appendChild(lg);
+}
+
+// ============================================================
+// ALL CHANNELS — time shift by channel
+// ============================================================
+function renderTimeShiftAll() {
+  const svg = document.getElementById("timeshift-all");
+  const W = 1200, H = 320;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 60, padR = 200, padT = 24, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const xMax = 25;
+  const sx = v => padL + (v / xMax) * chartW;
+  const sy = v => padT + chartH * (1 - v / 100);
+  for (let g = 0; g <= 5; g++) {
+    const y = padT + chartH * (g / 5);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+    svg.appendChild(el("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, (100 - 20*g) + "%"));
+  }
+  svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  TIMESHIFT.forEach(c => {
+    let pts = [];
+    if (c.points) {
+      // Real shift curve: points are { day, pct } where pct is 0-1
+      pts = c.points.map(p => `${sx(p.day)},${sy(p.pct * 100)}`);
+    } else {
+
+      for (let i = 0; i <= 50; i++) {
+        const x = xMax * i / 50;
+        const v = 100 * (1 - Math.exp(-x / Math.max(0.6, c.halfLife)));
+        pts.push(`${sx(x)},${sy(v)}`);
+      }
+    }
+    if (pts.length) svg.appendChild(el("path", { d: "M " + pts.join(" L "), fill: "none", stroke: c.color, "stroke-width": 2 }));
+  });
+  // x ticks
+  for (let i = 0; i <= 5; i++) {
+    const v = xMax * i / 5;
+    svg.appendChild(el("text", { x: sx(v), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, v));
+  }
+  svg.appendChild(el("text", { x: 18, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 18, ${H/2})` }, "Percent of Impact"));
+  svg.appendChild(el("text", { x: W/2 - 50, y: H - 8, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE" }, "Days from Spend"));
+  const lg = el("g", { transform: `translate(${W - 180}, 30)` });
+  TIMESHIFT.forEach((c, i) => {
+    lg.appendChild(el("line", { x1: 0, y1: i * 18 + 7, x2: 22, y2: i * 18 + 7, stroke: c.color, "stroke-width": 2 }));
+    lg.appendChild(el("text", { x: 28, y: i * 18 + 11, "font-size": 11, fill: "#B4B7C4" }, c.key));
+  });
+  svg.appendChild(lg);
+}
+
+// ============================================================
+// ALL CHANNELS — lower funnel waterfall
+// ============================================================
+function renderLFWaterfall() {
+  const svg = document.getElementById("lf-waterfall");
+  const W = 1200, H = 320;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 80, padR = 30, padT = 30, padB = 80;
+  const chartH = H - padT - padB;
+  const total = LF_WATERFALL.reduce((s, w) => s + w.value, 0);
+  const yMax = total * 1.15;
+  const sy = v => padT + chartH * (1 - v / yMax);
+  for (let g = 0; g <= 4; g++) {
+    const v = yMax * g / 4;
+    const y = sy(v);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+    svg.appendChild(el("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, "$" + Math.round(v).toLocaleString()));
+  }
+  const n = LF_WATERFALL.length + 1;
+  const slotW = (W - padL - padR) / n;
+  const barW = slotW * 0.6;
+  let running = 0;
+  LF_WATERFALL.forEach((w, i) => {
+    const x = padL + i * slotW + (slotW - barW) / 2;
+    const isNeg = w.value < 0;
+    const yTop = sy(running + (isNeg ? 0 : w.value));
+    const yBot = sy(running + (isNeg ? w.value : 0));
+    svg.appendChild(el("rect", { x, y: yTop, width: barW, height: Math.max(2, yBot - yTop), fill: w.color, rx: 2 }));
+    svg.appendChild(el("text", { x: x + barW/2, y: yTop - 6, "text-anchor": "middle", "font-size": 11, fill: "#E8E9EE", "font-weight": 600 }, (w.value >= 0 ? "+" : "") + "$" + Math.abs(w.value).toLocaleString()));
+    const ty = H - padB + 18;
+    svg.appendChild(el("text", { x: x + barW/2, y: ty, "text-anchor": "end", "font-size": 11, fill: "#9CA0AE", transform: `rotate(-30, ${x + barW/2}, ${ty})` }, w.label));
+    running += w.value;
+  });
+  const xTotal = padL + LF_WATERFALL.length * slotW + (slotW - barW) / 2;
+  svg.appendChild(el("rect", { x: xTotal, y: sy(running), width: barW, height: H - padB - sy(running), fill: "#E8E9EE", rx: 2 }));
+  svg.appendChild(el("text", { x: xTotal + barW/2, y: sy(running) - 6, "text-anchor": "middle", "font-size": 11, fill: "#E8E9EE", "font-weight": 600 }, "+$" + Math.round(running).toLocaleString()));
+  svg.appendChild(el("text", { x: xTotal + barW/2, y: H - padB + 18, "text-anchor": "end", "font-size": 11, fill: "#9CA0AE", transform: `rotate(-30, ${xTotal + barW/2}, ${H - padB + 18})` }, "Total"));
+  svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  svg.appendChild(el("text", { x: 18, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 18, ${H/2})` }, "Search Branded Spend"));
+}
+
+// ============================================================
+// CHANNEL DETAIL pages
+// ============================================================
+function renderChannelDetail(key) {
+  // Pull live channel data from CHANNELS (which is hydrated to CURRENT_PERIOD)
+  const ch = CHANNELS.find(c => c.key === key);
+  const fallback = CHANNEL_DETAIL[key] || {};
+  if (!ch && !fallback.spend7d) return;
+  const periodLabel = (PERIOD_LABELS[CURRENT_PERIOD] || "Last 7 days").toLowerCase();
+  const compare = PERIOD_COMPARE_LABEL[CURRENT_PERIOD] || { p: "from prior period", y: "from last year" };
+
+  const spend = ch ? ch.spend7d : (fallback.spend7d || 0);
+  const roi = ch ? ch.roi : (fallback.roi || 0);
+  const mroi = ch ? ch.mroi : (fallback.mroi || 0);
+  // Impact from REAL_DATA summary for current period
+  let impact = fallback.impact || 0;
+  if (window.REAL_DATA) {
+    const imps = (((window.REAL_DATA.summaries || {})[CURRENT_PERIOD] || {}).direct_impact_shifted) || [];
+    const row = imps.find(r => r.channel === key);
+    if (row) impact = +row.mean || 0;
+  }
+
+  document.getElementById("ch-title").textContent = key;
+  document.getElementById("ch-headline").textContent = `You spent ${fmt$(spend, 2)} with a ${roi.toFixed(1)}× paid ROI over the ${periodLabel}`;
+
+  // Update channel date pill label
+  const dp = document.getElementById("dp-channel");
+  if (dp) {
+    const lbl = dp.querySelector(".dp-label");
+    const dates = PERIOD_DATES[CURRENT_PERIOD];
+    if (lbl && dates) lbl.textContent = `${PERIOD_LABELS[CURRENT_PERIOD]} (${dates.start} → ${dates.end})`;
+  }
+
+  const deltaPill = (v) => {
+    if (v == null || isNaN(v)) v = 0;
+    const cls = v > 1 ? "up" : v < -1 ? "down" : "flat";
+    const arrow = v > 1 ? "↗" : v < -1 ? "↘" : "→";
+    return `<span class="stat-delta ${cls}">${arrow} ${v}% ${compare.p}</span>`;
+  };
+  const subYoy = (v) => `<div class="stat-sub">↗ ${v ?? 0}% ${compare.y}</div>`;
+
+  document.getElementById("ch-stats").innerHTML = `
+    <div class="channel-stat"><div class="label">Spend</div><div class="val">${fmt$(spend, 2)}</div><div class="delta">${deltaPill(fallback.spend_d_wow)}</div>${subYoy(fallback.spend_d_yoy)}</div>
+    <div class="channel-stat"><div class="label">Direct Impact</div><div class="val">${fmt$(impact, 1)}</div><div class="delta">${deltaPill(fallback.impact_d_wow)}</div>${subYoy(fallback.impact_d_yoy)}</div>
+    <div class="channel-stat"><div class="label">ROI</div><div class="val">${roi.toFixed(1)}×</div><div class="delta">${deltaPill(fallback.roi_d_wow)}</div>${subYoy(fallback.roi_d_yoy)}</div>
+    <div class="channel-stat"><div class="label">mROI</div><div class="val">${mroi.toFixed(1)}×</div><div class="delta">${deltaPill(fallback.mroi_d_wow)}</div>${subYoy(fallback.mroi_d_yoy)}</div>
+  `;
+
+  const sat = SATURATION.find(s => s.key === key);
+  if (sat) renderChannelSaturation(sat, { spend7d: spend, impact, roi, mroi }, ch && ch.color);
+  renderChannelHistorical(key);
+  renderChannelImpact(key);
+  renderChannelTimeShift(key);
+}
+
+function renderChannelSaturation(sat, d, color) {
+  const svg = document.getElementById("ch-saturation");
+  const W = 700, H = 340;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 70, padR = 24, padT = 20, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  color = color || "#10B981";
+
+  // Use real points if available
+  const realPts = sat.points;
+  let pts;  // [{spend, impact, roi}]
+  if (realPts && realPts.length) {
+    pts = realPts.map(p => ({
+      spend: p.spend, impact: p.impact_total || p.impact_direct,
+      roi: p.roi_total || p.roi_direct,
+    }));
+  } else {
+
+    const hill = (s) => sat.rMax * Math.pow(s, sat.n) / (Math.pow(sat.k, sat.n) + Math.pow(s, sat.n));
+    const props = [0.1, 0.25, 0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0];
+    pts = props.map(p => {
+      const s = sat.spend7d * p;
+      return { spend: s, impact: hill(s), roi: s > 0 ? hill(s) / s : 0 };
+    });
+  }
+
+  const xMax = Math.max(...pts.map(p => p.spend)) * 1.05;
+  const yMax = Math.max(...pts.map(p => p.impact)) * 1.1;
+  const sx = v => padL + (v / xMax) * chartW;
+  const sy = v => padT + chartH * (1 - v / yMax);
+
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + chartH * (g / 4);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+    svg.appendChild(el("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, fmt$(yMax * (1 - g/4), 0)));
+  }
+  svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+
+  // confidence band (thin) — synthesize from points
+  const band = pts.map(p => ({ x: sx(p.spend), yHi: sy(p.impact * 1.06), yLo: sy(p.impact * 0.94) }));
+  const bandPath = "M " + band.map(p => `${p.x},${p.yHi}`).join(" L ") + " L " + band.slice().reverse().map(p => `${p.x},${p.yLo}`).join(" L ") + " Z";
+  svg.appendChild(el("path", { d: bandPath, fill: color, opacity: 0.15 }));
+
+  // curve through points
+  svg.appendChild(el("path", { d: "M " + pts.map(p => `${sx(p.spend)},${sy(p.impact)}`).join(" L "), fill: "none", stroke: color, "stroke-width": 2.5 }));
+
+  // identify current spend marker (closest to channel spend7d)
+  const cur = sat.spend7d || (CHANNELS.find(c => c.key === sat.key) || {}).spend7d || 0;
+  let currentIdx = -1, bestDelta = Infinity;
+  pts.forEach((p, i) => {
+    const dlt = Math.abs(p.spend - cur);
+    if (dlt < bestDelta) { bestDelta = dlt; currentIdx = i; }
+  });
+  pts.forEach((p, i) => {
+    const isCurrent = i === currentIdx;
+    svg.appendChild(el("circle", { cx: sx(p.spend), cy: sy(p.impact), r: isCurrent ? 7 : 4, fill: isCurrent ? color : "#15181F", stroke: color, "stroke-width": 2 }));
+  });
+
+  for (let g = 0; g <= 4; g++) {
+    const v = xMax * g / 4;
+    svg.appendChild(el("text", { x: sx(v), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, "$" + Math.round(v/1000) + "k"));
+  }
+  svg.appendChild(el("text", { x: 18, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 18, ${H/2})` }, "{{KPI_NAME}}"));
+  svg.appendChild(el("text", { x: W/2, y: H - 8, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE" }, "7 Day Spend"));
+
+  // table
+  const tbl = document.getElementById("ch-sat-table");
+  tbl.innerHTML = `
+    <thead><tr><th>7 Day Spend</th><th>{{KPI_NAME}}</th><th>ROI</th></tr></thead>
+    <tbody>
+      ${pts.map((p, i) => {
+        const isCurrent = i === currentIdx;
+        return `<tr class="${isCurrent ? "highlight" : ""}">
+          <td>$${p.spend.toLocaleString(undefined, { maximumFractionDigits: 0 })}.00</td>
+          <td>${"$" + Math.round(p.impact).toLocaleString()}</td>
+          <td>${p.roi.toFixed(1)}</td>
+        </tr>`;
+      }).join("")}
+    </tbody>
+  `;
+}
+
+function renderChannelHistorical(key) {
+  const svg = document.getElementById("ch-historical");
+  if (!svg) return;
+  const ch = CHANNELS.find(c => c.key === key);
+  const color = (ch && ch.color) || "#10B981";
+  const metric = (PERIOD_TABS && PERIOD_TABS.chHistorical) || "roi";
+  const status = ((window.REAL_DATA || {}).source_status || {}).grouped_weekly || {};
+  const realSeries = (((window.REAL_DATA || {}).channel_series || {})[key] || {})[metric];
+  if (!realSeries || !realSeries.length) {
+    renderUnavailableElement("ch-historical", status.reason || "Per-channel weekly time series were not returned for this build.");
+    return;
+  }
+  const W = 1200, H = 380;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 96, padR = 168, padT = 24, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  let dates = [], roiSeries = [], spendSeries = [];
+  realSeries.forEach(r => {
+    dates.push(r.date);
+    roiSeries.push(r.mean);
+    spendSeries.push(r.spend);
+  });
+  const N = roiSeries.length;
+  const sx = i => padL + (i / Math.max(1, N - 1)) * chartW;
+  const maxROI = Math.max(...roiSeries) * 1.1;
+  const maxSpend = Math.max(...spendSeries) * 1.15;
+  const sy = v => padT + chartH * (1 - v / maxROI);
+  const syR = v => padT + chartH * (1 - v / maxSpend);
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + chartH * (g / 4);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+  }
+  const barW = chartW / N * 0.6;
+  spendSeries.forEach((s, i) => svg.appendChild(el("rect", { x: sx(i) - barW/2, y: syR(s), width: barW, height: chartH - (syR(s) - padT), fill: color, opacity: 0.45 })));
+  svg.appendChild(el("path", { d: "M " + roiSeries.map((v, i) => `${sx(i)},${sy(v)}`).join(" L "), fill: "none", stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  roiSeries.forEach((v, i) => svg.appendChild(el("circle", { cx: sx(i), cy: sy(v), r: 1.8, fill: "#E8E9EE" })));
+  for (let g = 0; g <= 5; g++) {
+    svg.appendChild(el("text", { x: padL - 8, y: padT + chartH * (g/5) + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, (maxROI * (1 - g/5)).toFixed(1)));
+    svg.appendChild(el("text", { x: W - padR + 8, y: padT + chartH * (g/5) + 4, "text-anchor": "start", "font-size": 11, fill: "#6E7281" }, "$" + Math.round(maxSpend * (1 - g/5) / 1000) + "k"));
+  }
+  const yLabel = metric === "mroi" ? "Marginal ROI" : "Direct ROI";
+  svg.appendChild(el("text", { x: 28, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 28, ${H/2})` }, yLabel));
+  svg.appendChild(el("text", { x: W - padR + 60, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(90, ${W - padR + 60}, ${H/2})` }, "Weekly Spend"));
+  [0, Math.floor(N/3), Math.floor(2*N/3), N-1].forEach(i => {
+    const d = new Date(dates[i] || ("2024-04-08"));
+    svg.appendChild(el("text", { x: sx(i), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, d.toLocaleDateString("en-US", { month: "short", year: "numeric" })));
+  });
+  const lg = el("g", { transform: `translate(${W - 150}, 30)` });
+  lg.appendChild(el("rect", { x: -10, y: -10, width: 140, height: 56, fill: "#15181F", stroke: "rgba(255,255,255,0.07)", rx: 6 }));
+  lg.appendChild(el("line", { x1: 0, y1: 7, x2: 18, y2: 7, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  lg.appendChild(el("text", { x: 24, y: 11, "font-size": 11, fill: "#B4B7C4" }, yLabel));
+  lg.appendChild(el("rect", { x: 0, y: 18, width: 14, height: 12, fill: color, opacity: 0.5, rx: 2 }));
+  lg.appendChild(el("text", { x: 24, y: 27, "font-size": 11, fill: "#B4B7C4" }, "Weekly Spend"));
+  svg.appendChild(lg);
+}
+
+function renderChannelImpact(key) {
+  const svg = document.getElementById("ch-impact");
+  if (!svg) return;
+  const ch = CHANNELS.find(c => c.key === key);
+  const color = (ch && ch.color) || "#10B981";
+  const variant = (PERIOD_TABS && PERIOD_TABS.chImpact) || "impact";
+  const metricKey = variant === "shifted" ? "impact_shifted" : "impact";
+  const status = ((window.REAL_DATA || {}).source_status || {}).grouped_weekly || {};
+  const realSeries = (((window.REAL_DATA || {}).channel_series || {})[key] || {})[metricKey];
+  if (!realSeries || !realSeries.length) {
+    renderUnavailableElement("ch-impact", status.reason || "Per-channel weekly impact series were not returned for this build.");
+    return;
+  }
+  const W = 1200, H = 380;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 96, padR = 168, padT = 24, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  let dates = [], display = [], spendSeries = [];
+  realSeries.forEach(r => {
+    dates.push(r.date);
+    display.push(r.mean);
+    spendSeries.push(r.spend);
+  });
+  const N = display.length;
+  const sx = i => padL + (i / Math.max(1, N - 1)) * chartW;
+  const maxImpact = Math.max(...display) * 1.1;
+  const maxSpend = Math.max(...spendSeries) * 1.15;
+  const sy = v => padT + chartH * (1 - v / maxImpact);
+  const syR = v => padT + chartH * (1 - v / maxSpend);
+  for (let g = 0; g <= 5; g++) {
+    const y = padT + chartH * (g / 5);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+  }
+  const barW = chartW / N * 0.6;
+  spendSeries.forEach((s, i) => svg.appendChild(el("rect", { x: sx(i) - barW/2, y: syR(s), width: barW, height: chartH - (syR(s) - padT), fill: color, opacity: 0.45 })));
+  svg.appendChild(el("path", { d: "M " + display.map((v, i) => `${sx(i)},${sy(v)}`).join(" L "), fill: "none", stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  display.forEach((v, i) => svg.appendChild(el("circle", { cx: sx(i), cy: sy(v), r: 1.6, fill: "#E8E9EE" })));
+  for (let g = 0; g <= 5; g++) {
+    svg.appendChild(el("text", { x: padL - 10, y: padT + chartH * (g/5) + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, fmt$(maxImpact * (1 - g/5), 0)));
+    svg.appendChild(el("text", { x: W - padR + 10, y: padT + chartH * (g/5) + 4, "text-anchor": "start", "font-size": 11, fill: "#6E7281" }, "$" + Math.round(maxSpend * (1 - g/5) / 1000) + "k"));
+  }
+  const yLbl = variant === "shifted" ? "Impact Shifted" : "Direct Impact";
+  svg.appendChild(el("text", { x: 28, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 28, ${H/2})` }, yLbl));
+  svg.appendChild(el("text", { x: W - padR + 60, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(90, ${W - padR + 60}, ${H/2})` }, "Weekly Spend"));
+  [0, Math.floor(N/3), Math.floor(2*N/3), N-1].forEach(i => {
+    const d = new Date(dates[i] || "2024-04-08");
+    svg.appendChild(el("text", { x: sx(i), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, d.toLocaleDateString("en-US", { month: "short", year: "numeric" })));
+  });
+  const lg = el("g", { transform: `translate(${W - 150}, 30)` });
+  lg.appendChild(el("rect", { x: -10, y: -10, width: 140, height: 56, fill: "#15181F", stroke: "rgba(255,255,255,0.07)", rx: 6 }));
+  lg.appendChild(el("line", { x1: 0, y1: 7, x2: 18, y2: 7, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  lg.appendChild(el("text", { x: 24, y: 11, "font-size": 11, fill: "#B4B7C4" }, yLbl));
+  lg.appendChild(el("rect", { x: 0, y: 18, width: 14, height: 12, fill: color, opacity: 0.5, rx: 2 }));
+  lg.appendChild(el("text", { x: 24, y: 27, "font-size": 11, fill: "#B4B7C4" }, "Weekly Spend"));
+  svg.appendChild(lg);
+}
+
+function renderChannelTimeShift(key) {
+  const svg = document.getElementById("ch-timeshift");
+  const t = TIMESHIFT.find(x => x.key === key) || { color: "#10B981" };
+  const W = 1200, H = 320;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 70, padR = 60, padT = 24, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const xMax = 25;
+  const sx = v => padL + (v / xMax) * chartW;
+  const sy = v => padT + chartH * (1 - v / 100);
+  for (let g = 0; g <= 5; g++) {
+    const y = padT + chartH * (g / 5);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+    svg.appendChild(el("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, (100 - 20*g) + "%"));
+  }
+  svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  let pts, band;
+  if (t.points) {
+    pts = t.points.map(p => `${sx(p.day)},${sy(p.pct * 100)}`);
+    band = t.points.map(p => ({
+      x: sx(p.day),
+      yHi: sy((p.hi != null ? p.hi : p.pct * 1.03) * 100),
+      yLo: sy((p.lo != null ? p.lo : p.pct * 0.97) * 100),
+    }));
+  } else {
+    pts = []; band = [];
+    const hl = t.halfLife || 2;
+    for (let i = 0; i <= 50; i++) {
+      const x = xMax * i / 50;
+      const v = 100 * (1 - Math.exp(-x / Math.max(0.5, hl)));
+      pts.push(`${sx(x)},${sy(v)}`);
+      band.push({ x: sx(x), yHi: sy(v * 1.03), yLo: sy(v * 0.97) });
+    }
+  }
+  const bandPath = "M " + band.map(p => `${p.x},${p.yHi}`).join(" L ") + " L " + band.slice().reverse().map(p => `${p.x},${p.yLo}`).join(" L ") + " Z";
+  svg.appendChild(el("path", { d: bandPath, fill: t.color, opacity: 0.15 }));
+  svg.appendChild(el("path", { d: "M " + pts.join(" L "), fill: "none", stroke: t.color, "stroke-width": 2 }));
+  for (let i = 0; i <= 5; i++) {
+    svg.appendChild(el("text", { x: sx(xMax * i / 5), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, xMax * i / 5));
+  }
+  svg.appendChild(el("text", { x: 18, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 18, ${H/2})` }, "Percent of Impact"));
+  svg.appendChild(el("text", { x: W/2, y: H - 8, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE" }, "Days from Spend"));
+}
+
+// ============================================================
+// BASELINE
+// ============================================================
+
+function renderUnavailableElement(id, message) {
+  const node = document.getElementById(id);
+  if (!node) return;
+  node.outerHTML = `<div id="${id}" class="data-unavailable" data-unavailable><strong>Data unavailable</strong><span>${message}</span></div>`;
+}
+
+function renderBaselineSummary(elId, withSpikes) {
+  const svg = document.getElementById(elId);
+  if (!svg) return;
+  const status = ((window.REAL_DATA || {}).source_status || {}).baseline_summary || {};
+  const variant = ((window.REAL_DATA || {}).baseline_summary || {})[withSpikes ? "with_spikes" : "without_spikes"] || {};
+  const gran = (PERIOD_TABS && PERIOD_TABS.baselineGran) || "monthly";
+  let series = variant[gran];
+  if (!series || !series.length) series = variant.monthly || variant.daily;
+  if (!series || !series.length) {
+    renderUnavailableElement(elId, status.reason || "API-backed baseline time series were not returned for this build.");
+    return;
+  }
+  const W = 1200, H = 380, padL = 96, padR = 40, padT = 30, padB = 50;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const chartW = W - padL - padR, chartH = H - padT - padB;
+  const N = series.length;
+  const yMax = Math.max(...series.map(p => p.hi)) * 1.05;
+  const yMin = Math.min(...series.map(p => p.lo)) * 0.95;
+  const sx = i => padL + (i / Math.max(1, N - 1)) * chartW;
+  const sy = v => padT + chartH * (1 - (v - yMin) / ((yMax - yMin) || 1));
+  for (let g = 0; g <= 5; g++) {
+    const y = padT + chartH * (g / 5);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+    const v = yMax - (yMax - yMin) * g / 5;
+    svg.appendChild(el("text", { x: padL - 10, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, "$" + (v / 1e6).toFixed(1) + "M"));
+  }
+  svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  const band = "M " + series.map((p, i) => `${sx(i)},${sy(p.hi)}`).join(" L ") + " L " + series.slice().reverse().map((p, i) => `${sx(N - 1 - i)},${sy(p.lo)}`).join(" L ") + " Z";
+  svg.appendChild(el("path", { d: band, fill: "#E8E9EE", opacity: 0.08 }));
+  svg.appendChild(el("path", { d: "M " + series.map((p, i) => `${sx(i)},${sy(p.mean)}`).join(" L "), fill: "none", stroke: "#E8E9EE", "stroke-width": gran === "daily" ? 1.2 : 1.8 }));
+  [0, Math.floor(N / 3), Math.floor(2 * N / 3), N - 1].forEach(i => {
+    const d = new Date(series[i].date);
+    svg.appendChild(el("text", { x: sx(i), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, d.toLocaleDateString("en-US", { month: "short", year: "numeric" })));
+  });
+  svg.appendChild(el("text", { x: 28, y: H / 2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 28, ${H / 2})` }, "Baseline"));
+  svg.appendChild(el("text", { x: (padL + W - padR) / 2, y: H - 8, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE" }, "Date"));
+}
+
+// ============================================================
+// SPIKES
+// ============================================================
+function renderSpikesChart() {
+  const svg = document.getElementById("spikes-chart");
+  const grouped = (PERIOD_TABS && PERIOD_TABS.spikesView) === "grouped";
+  const W = 1200, H = 380;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 96, padR = 200, padT = 30, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+
+  // Use real spike_detail daily data if present
+  const dailyReal = (window.REAL_DATA && window.REAL_DATA.spikes_daily) || [];
+
+  // Build series by key (individual: name+date, grouped: name)
+  const series = new Map();
+  dailyReal.forEach(d => {
+    const key = grouped ? d.name : `${d.name} | ${d.spike_date}`;
+    if (!series.has(key)) series.set(key, []);
+    series.get(key).push(d);
+  });
+  // sort each series by date asc
+  series.forEach(arr => arr.sort((a, b) => a.date.localeCompare(b.date)));
+
+  // Date domain
+  const allDates = dailyReal.map(d => new Date(d.date).getTime());
+  const minDate = allDates.length ? Math.min(...allDates) : new Date("2024-10-01").getTime();
+  const maxDate = allDates.length ? Math.max(...allDates) : new Date("2026-01-01").getTime();
+
+  const sx = t => padL + ((t - minDate) / (maxDate - minDate)) * chartW;
+  // Y range from data
+  const ys = dailyReal.map(d => d.mean);
+  const yPos = Math.max(0, ...ys);
+  const yNeg = Math.min(0, ...ys);
+  const yMaxAbs = Math.max(Math.abs(yPos), Math.abs(yNeg), 1) * 1.1;
+  const yMin = yNeg < 0 ? -yMaxAbs : 0;
+  const yMax = yPos > 0 ? yMaxAbs : 0;
+  const sy = v => padT + chartH * (1 - (v - yMin) / (yMax - yMin || 1));
+
+  // grid
+  for (let g = 0; g <= 4; g++) {
+    const y = padT + chartH * (g / 4);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+    const v = yMax - (yMax - yMin) * g / 4;
+    const label = Math.abs(v) >= 1000 ? "$" + Math.round(v/1000) + "k" : "$" + Math.round(v);
+    svg.appendChild(el("text", { x: padL - 10, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, label));
+  }
+  // baseline at 0
+  svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: sy(0), y2: sy(0), stroke: "#E8E9EE", "stroke-width": 1.5 }));
+
+  // Color palette for series
+  const palette = ["#FB7185", "#34D399", "#9D8FFF", "#FB923C", "#5B8BFF", "#C084FC", "#2DD4BF", "#FBBF24"];
+  let cIdx = 0;
+  series.forEach((arr, key) => {
+    const color = palette[cIdx++ % palette.length];
+    // draw thin verticals for each daily point connecting to 0
+    arr.forEach(d => {
+      const t = new Date(d.date).getTime();
+      const x = sx(t);
+      const y = sy(d.mean);
+      const y0 = sy(0);
+      svg.appendChild(el("line", { x1: x, y1: y0, x2: x, y2: y, stroke: color, "stroke-width": 2, opacity: 0.85 }));
+    });
+  });
+
+  // x ticks (every ~3 months)
+  const tickCount = 8;
+  for (let i = 0; i <= tickCount; i++) {
+    const t = minDate + (maxDate - minDate) * (i / tickCount);
+    const d = new Date(t);
+    svg.appendChild(el("text", { x: sx(t), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, d.toLocaleDateString("en-US", { month: "short", year: "numeric" })));
+  }
+  svg.appendChild(el("text", { x: 28, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 28, ${H/2})` }, "{{KPI_NAME}}"));
+
+  // legend
+  const items = Array.from(series.keys());
+  const lg = el("g", { transform: `translate(${W - 200}, 24)` });
+  lg.appendChild(el("rect", { x: -10, y: -8, width: 192, height: items.length * 18 + 16, fill: "#15181F", stroke: "rgba(255,255,255,0.07)", rx: 6 }));
+  items.forEach((key, i) => {
+    const color = palette[i % palette.length];
+    lg.appendChild(el("line", { x1: 0, y1: i * 18 + 7, x2: 22, y2: i * 18 + 7, stroke: color, "stroke-width": 2 }));
+    lg.appendChild(el("text", { x: 28, y: i * 18 + 11, "font-size": 11, fill: "#B4B7C4" }, grouped ? key : key.split(" | ")[0] + " · " + key.split(" | ")[1]));
+  });
+  svg.appendChild(lg);
+}
+
+function renderSpikesTable() {
+  const t = document.getElementById("spikes-table");
+  const fmt = v => v == null ? "—" : Math.round(v).toLocaleString();
+  const grouped = PERIOD_TABS && PERIOD_TABS.spikesView === "grouped";
+  const source = grouped && SPIKES_GROUPED ? SPIKES_GROUPED : SPIKES;
+  t.innerHTML = `
+    <colgroup>
+      <col style="width: 22%">
+      ${grouped ? "" : '<col style="width: 14%">'}
+      <col><col><col><col><col><col>
+    </colgroup>
+    <thead><tr>
+      <th>Spike Name${grouped ? "" : " ↓"}</th>
+      ${grouped ? "" : "<th>Spike Date</th>"}
+      <th class="num">Mean Incremental Effect</th>
+      <th class="num">2.5%</th><th class="num">25%</th><th class="num">50%</th><th class="num">75%</th><th class="num">97.5%</th>
+    </tr></thead>
+    <tbody>
+      ${source.map(s => `<tr>
+        <td style="white-space: nowrap;">${s.name}</td>
+        ${grouped ? "" : `<td class="num" style="white-space: nowrap;">${s.date}</td>`}
+        <td class="num">${fmt(s.mean)}</td>
+        <td class="num">${fmt(s.p025)}</td>
+        <td class="num">${fmt(s.ci25 != null ? s.ci25 : s.p25)}</td>
+        <td class="num">${fmt(s.p50)}</td>
+        <td class="num">${fmt(s.p75)}</td>
+        <td class="num">${fmt(s.ci975 != null ? s.ci975 : s.p975)}</td>
+      </tr>`).join("")}
+    </tbody>
+  `;
+}
+
+// ============================================================
+// CONTEXT SUMMARY
+// ============================================================
+function renderContextEffects() {
+  const c = document.getElementById("context-effects");
+  c.innerHTML = CONTEXT_VARS.map(cv => {
+    const isNeg = cv.mkt_low < 0;
+    const pos = !isNeg;
+    return `
+    <div class="context-block">
+      <div>
+        <div class="context-label">${cv.name}</div>
+        <svg viewBox="0 0 400 140" preserveAspectRatio="xMidYMid meet" style="width:100%;height:140px;">
+          <line x1="200" y1="20" x2="200" y2="120" stroke="#E8E9EE" stroke-width="1.5"/>
+          <rect x="${pos ? 200 : 200 + (cv.mkt_bar/40)*180}" y="40" width="${Math.abs(cv.mkt_bar/40)*180}" height="22" fill="${pos ? '#10B98155' : '#EF444455'}"/>
+          <line x1="${200 + (cv.mkt_low/40)*180}" y1="40" x2="${200 + (cv.mkt_low/40)*180}" y2="62" stroke="#E8E9EE" stroke-width="1.5"/>
+          <line x1="${200 + (cv.mkt_high/40)*180}" y1="40" x2="${200 + (cv.mkt_high/40)*180}" y2="62" stroke="#E8E9EE" stroke-width="1.5"/>
+          <rect x="${pos ? 200 : 200 + (cv.base_bar/40)*180}" y="72" width="${Math.abs(cv.base_bar/40)*180}" height="22" fill="${pos ? '#E8E9EE55' : '#EF444455'}"/>
+          <line x1="${200 + (cv.base_low/40)*180}" y1="72" x2="${200 + (cv.base_low/40)*180}" y2="94" stroke="#E8E9EE" stroke-width="1.5"/>
+          <line x1="${200 + (cv.base_high/40)*180}" y1="72" x2="${200 + (cv.base_high/40)*180}" y2="94" stroke="#E8E9EE" stroke-width="1.5"/>
+          <text x="20" y="124" font-size="11" fill="#6E7281">-20%</text>
+          <text x="200" y="124" font-size="11" fill="#6E7281" text-anchor="middle">0%</text>
+          <text x="380" y="124" font-size="11" fill="#6E7281" text-anchor="end">20%</text>
+        </svg>
+      </div>
+      <div class="context-effect-rows">
+        <div class="context-effect-row">
+          <span><span class="legend-dot mkt"></span>Marketing Effectiveness</span>
+          <div class="body">For every ${cv.unit} in ${cv.name}, we expect the change in marketing effectiveness to be between</div>
+          <div class="vals">
+            <div class="val-chip ${isNeg ? 'neg' : 'pos'}">${cv.mkt_low.toFixed(1)}%</div>
+            <span class="between">and</span>
+            <div class="val-chip ${isNeg ? 'neg' : 'pos'}">${cv.mkt_high.toFixed(1)}%</div>
+          </div>
+        </div>
+        <div class="context-effect-row">
+          <span><span class="legend-dot base"></span>Baseline Effectiveness</span>
+          <div class="body">For every ${cv.unit} in ${cv.name}, we expect the change in baseline effectiveness to be between</div>
+          <div class="vals">
+            <div class="val-chip ${isNeg ? 'neg' : 'pos'}">${cv.base_low.toFixed(1)}%</div>
+            <span class="between">and</span>
+            <div class="val-chip ${isNeg ? 'neg' : 'pos'}">${cv.base_high.toFixed(1)}%</div>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+function renderContextVariable() {
+  const svg = document.getElementById("context-variable");
+  if (!svg) return;
+  const status = ((window.REAL_DATA || {}).source_status || {}).context_summary || {};
+  const rows = ((window.REAL_DATA || {}).clean_data || []);
+  let varName = (PERIOD_TABS && PERIOD_TABS.contextVar);
+  if (rows.length && (!varName || !(varName in rows[0]))) {
+    const cols = Object.keys(rows[0]).filter(k => k !== "date" && !isNaN(Number(rows[0][k])));
+    varName = cols.length ? cols[0] : varName;
+  }
+  const points = [];
+  rows.forEach(r => {
+    const v = Number(r[varName]);
+    if (r.date && !isNaN(v)) points.push({ date: r.date, v: v });
+  });
+  if (!points.length) {
+    renderUnavailableElement("context-variable", status.reason || "API-backed context-variable time series were not returned for this build.");
+    return;
+  }
+  const W = 1200, H = 380;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = "";
+  const padL = 96, padR = 40, padT = 20, padB = 50;
+  const chartW = W - padL - padR;
+  const chartH = H - padT - padB;
+  const N = points.length;
+  const vals = points.map(p => p.v);
+  const lo = Math.min(...vals), hi = Math.max(...vals);
+  const span = (hi - lo) || Math.abs(hi) || 1;
+  const yMin = lo - span * 0.1, yMax = hi + span * 0.1;
+  const sx = i => padL + (i / Math.max(1, N - 1)) * chartW;
+  const sy = v => padT + chartH * (1 - (v - yMin) / (yMax - yMin));
+  for (let g = 0; g <= 5; g++) {
+    const y = padT + chartH * (g/5);
+    svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+    const v = yMax - (yMax - yMin) * g/5;
+    svg.appendChild(el("text", { x: padL - 10, y: y + 4, "text-anchor": "end", "font-size": 11, fill: "#6E7281" }, Math.abs(v) < 10 ? v.toFixed(2) : v.toFixed(0)));
+  }
+  svg.appendChild(el("line", { x1: padL, x2: W - padR, y1: H - padB, y2: H - padB, stroke: "#E8E9EE", "stroke-width": 1.5 }));
+  let path = "";
+  for (let i = 0; i < N; i++) {
+    if (i === 0) path += `M${sx(i)},${sy(points[i].v)} `;
+    else path += `L${sx(i)},${sy(points[i-1].v)} L${sx(i)},${sy(points[i].v)} `;
+  }
+  svg.appendChild(el("path", { d: path, fill: "none", stroke: "#B4B7C4", "stroke-width": 1.5 }));
+  [0, Math.floor(N/3), Math.floor(2*N/3), N-1].forEach(i => {
+    const d = new Date(points[i].date);
+    svg.appendChild(el("text", { x: sx(i), y: H - padB + 18, "text-anchor": "middle", "font-size": 11, fill: "#6E7281" }, d.toLocaleDateString("en-US", { month: "short", year: "numeric" })));
+  });
+  svg.appendChild(el("text", { x: 28, y: H/2, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE", transform: `rotate(-90, 28, ${H/2})` }, varName));
+  svg.appendChild(el("text", { x: W/2, y: H - 8, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE" }, "Date"));
+}
+
+function renderContextEffectTime() {
+  renderUnavailableElement("context-effect-time", "API-backed context-variable time series were not returned for this build.");
+}
+
+// ============================================================
+// BACKTESTS
+// ============================================================
+
+function renderBacktests() {
+  const status = ((window.REAL_DATA || {}).source_status || {}).backtests || {};
+  const summary = ((window.REAL_DATA || {}).backtest_summary || []);
+  const changes = ((window.REAL_DATA || {}).backtest_changes || []);
+
+  // bt-daily: actual KPI per holdout horizon (real backtest_summary)
+  const svgD = document.getElementById("bt-daily");
+  if (svgD) {
+    if (!summary.length) {
+      renderUnavailableElement("bt-daily", status.reason || "API-backed backtest summaries were not returned for this build.");
+    } else {
+      const W = 540, H = 280, padL = 64, padR = 24, padT = 20, padB = 52;
+      svgD.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svgD.innerHTML = "";
+      const vals = summary.map(s => Number(s.actuals) || 0);
+      const N = vals.length;
+      const yMax = (Math.max(...vals) || 1) * 1.15;
+      const bw = (W - padL - padR) / N * 0.6;
+      const bx = i => padL + (i + 0.5) * (W - padL - padR) / N;
+      const by = v => padT + (H - padT - padB) * (1 - v / yMax);
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (H - padT - padB) * (g / 4);
+        svgD.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+        svgD.appendChild(el("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 10, fill: "#6E7281" }, fmt$(yMax * (1 - g / 4), 0)));
+      }
+      summary.forEach((s, i) => {
+        const v = Number(s.actuals) || 0;
+        svgD.appendChild(el("rect", { x: bx(i) - bw / 2, y: by(v), width: bw, height: (H - padT - padB) - (by(v) - padT), fill: "#9D8FFF", opacity: 0.7, rx: 2 }));
+        svgD.appendChild(el("text", { x: bx(i), y: H - padB + 16, "text-anchor": "middle", "font-size": 10, fill: "#6E7281" }, String(s.period || ""));
+      });
+    }
+  }
+
+  // bt-cumulative: cumulative actuals across ordered horizons (real)
+  const svgC = document.getElementById("bt-cumulative");
+  if (svgC) {
+    if (!summary.length) {
+      renderUnavailableElement("bt-cumulative", status.reason || "API-backed backtest summaries were not returned for this build.");
+    } else {
+      const W = 540, H = 280, padL = 64, padR = 24, padT = 20, padB = 52;
+      svgC.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svgC.innerHTML = "";
+      let cum = 0;
+      const pts = summary.map(s => (cum += Number(s.actuals) || 0));
+      const N = pts.length;
+      const yMax = (pts[N - 1] || 1) * 1.1;
+      const sx = i => padL + (N === 1 ? 0 : (i / (N - 1)) * (W - padL - padR));
+      const sy = v => padT + (H - padT - padB) * (1 - v / yMax);
+      for (let g = 0; g <= 4; g++) {
+        const y = padT + (H - padT - padB) * (g / 4);
+        svgC.appendChild(el("line", { x1: padL, x2: W - padR, y1: y, y2: y, stroke: "#22252E", "stroke-dasharray": "2,4" }));
+        svgC.appendChild(el("text", { x: padL - 8, y: y + 4, "text-anchor": "end", "font-size": 10, fill: "#6E7281" }, fmt$(yMax * (1 - g / 4), 0)));
+      }
+      if (N > 1) svgC.appendChild(el("path", { d: "M " + pts.map((v, i) => `${sx(i)},${sy(v)}`).join(" L "), fill: "none", stroke: "#E8E9EE", "stroke-width": 1.8 }));
+      pts.forEach((v, i) => {
+        svgC.appendChild(el("circle", { cx: sx(i), cy: sy(v), r: 3, fill: "#9D8FFF" }));
+        svgC.appendChild(el("text", { x: sx(i), y: H - padB + 16, "text-anchor": "middle", "font-size": 10, fill: "#6E7281" }, String(summary[i].period || "")));
+      });
+    }
+  }
+
+  // bt-changes: per-channel prediction revisions (real reconciliation data)
+  const svgCh = document.getElementById("bt-changes");
+  if (svgCh) {
+    const entry = changes.length ? changes[changes.length - 1] : null;
+    if (!entry || !entry.rows || !entry.rows.length) {
+      renderUnavailableElement("bt-changes", status.reason || "API-backed prediction-revision data were not returned for this build.");
+    } else {
+      const rows = entry.rows;
+      const W = 1200, H = 380, padL = 200, padR = 80, padT = 30, padB = 40;
+      svgCh.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      svgCh.innerHTML = "";
+      const N = rows.length;
+      const maxAbs = Math.max(...rows.map(r => Math.abs(Number(r.diff) || 0))) || 1;
+      const midX = padL + (W - padL - padR) / 2;
+      const scale = ((W - padL - padR) / 2) / (maxAbs * 1.1);
+      const rh = (H - padT - padB) / N;
+      svgCh.appendChild(el("text", { x: midX, y: padT - 12, "text-anchor": "middle", "font-size": 12, fill: "#9CA0AE" }, `Prediction change (${entry.as_of_old} → ${entry.as_of_new})`));
+      svgCh.appendChild(el("line", { x1: midX, x2: midX, y1: padT, y2: H - padB, stroke: "#3A3F4B", "stroke-width": 1 }));
+      rows.forEach((r, i) => {
+        const cy = padT + i * rh + rh / 2;
+        const d = Number(r.diff) || 0;
+        const w = Math.abs(d) * scale;
+        const x = d >= 0 ? midX : midX - w;
+        svgCh.appendChild(el("rect", { x: x, y: cy - rh * 0.3, width: w, height: rh * 0.6, fill: d >= 0 ? "#9D8FFF" : "#F0A6E6", rx: 2 }));
+        svgCh.appendChild(el("text", { x: padL - 10, y: cy + 4, "text-anchor": "end", "font-size": 11, fill: "#B4B7C4" }, r.channel));
+        svgCh.appendChild(el("text", { x: d >= 0 ? midX + w + 6 : midX - w - 6, y: cy + 4, "text-anchor": d >= 0 ? "start" : "end", "font-size": 10, fill: "#6E7281" }, (d >= 0 ? "+" : "") + fmt$(d, 0)));
+      });
+    }
+  }
+}
+
+// ============================================================
+// PRIOR VS POSTERIOR
+// ============================================================
+
+function renderPVP() {
+  const status = ((window.REAL_DATA || {}).source_status || {}).prior_vs_posterior || {};
+  const tables = (((window.REAL_DATA || {}).prior_vs_posterior || {}).tables) || [];
+  function renderPvpTable(id, table, fallback) {
+    const node = document.getElementById(id);
+    if (!node) return;
+    if (!table || !table.rows || !table.rows.length) {
+      renderUnavailableElement(id, status.reason || fallback);
+      return;
+    }
+    const esc = v => String(v == null ? "" : v).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
+    const head = "<tr>" + table.columns.map(c => `<th style="text-align:left;padding:6px 12px;border-bottom:1px solid rgba(255,255,255,.12);color:#9CA0AE;font-weight:600;">${esc(c)}</th>`).join("") + "</tr>";
+    const bodyRows = table.rows.map(r => "<tr>" + r.map(v => `<td style="padding:6px 12px;border-bottom:1px solid rgba(255,255,255,.05);color:#E8E9EE;">${esc(v)}</td>`).join("") + "</tr>").join("");
+    node.outerHTML = `<div id="${id}" style="overflow:auto;max-height:380px;"><table style="width:100%;border-collapse:collapse;font:13px system-ui,sans-serif;"><thead>${head}</thead><tbody>${bodyRows}</tbody></table></div>`;
+  }
+  renderPvpTable("pvp-shifts", tables[0], "API-backed prior-vs-posterior shift ranges were not returned for this build.");
+  renderPvpTable("pvp-baseline", tables[1], "API-backed prior-vs-posterior baseline series were not returned for this build.");
+}
+
+// ============================================================
+// EXPERIMENTS
+// ============================================================
+
+function renderExperiments() {
+  const t = document.getElementById("exp-table");
+  if (!t) return;
+  const expStatus = ((window.REAL_DATA || {}).source_status || {}).experiments || {};
+  const emptyMessage = expStatus.reason || "No experiments found for this model";
+  if (!EXPERIMENTS.length) {
+    t.outerHTML = `<div id="exp-table" class="data-unavailable" data-unavailable><strong>No experiments found for this model</strong><span>${emptyMessage}</span></div>`;
+    return;
+  }
+  t.innerHTML = `
+    <thead><tr>
+      <th>Channel</th><th>Date range</th><th class="num">Test ROI</th><th class="num">Std. error</th><th>Significance</th><th class="num">{{BRAND_NAME}} posterior (95% CI)</th>
+    </tr></thead>
+    <tbody>
+      ${EXPERIMENTS.map(e => `
+        <tr>
+          <td><strong>${e.channel || ""}</strong></td>
+          <td>${e.start || ""} -> ${e.end || ""}</td>
+          <td class="num">${Number(e.roi || 0).toFixed(1)}x</td>
+          <td class="num">+/-${Number(e.se || 0).toFixed(2)}</td>
+          <td><span class="exp-status ${e.sig ? 'sig' : 'notsig'}">${e.sig ? 'Significant' : 'Not significant'}</span></td>
+          <td class="num">${Number(e.recast_roi || 0).toFixed(2)}x <span style="color: var(--ink-3); font-weight: 400;">(${Number(e.recast_low || 0).toFixed(2)} - ${Number(e.recast_high || 0).toFixed(2)})</span></td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+}
+
+// ============================================================
+// HEADLINE HYDRATION (Overview tiles + page title)
+// ============================================================
+const PERIOD_LABELS = {
+  overview_7d: "Last 7 days",
+  overview_30d: "Last 30 days",
+  overview_90d: "Last 90 days",
+  overview_365d: "Last 365 days",
+};
+const PERIOD_DATES = {
+  overview_7d: { start: "{{PERIOD_START_7D}}", end: "{{MODEL_END_DATE}}" },
+  overview_30d: { start: "{{PERIOD_START_30D}}", end: "{{MODEL_END_DATE}}" },
+  overview_90d: { start: "{{PERIOD_START_90D}}", end: "{{MODEL_END_DATE}}" },
+  overview_365d: { start: "{{PERIOD_START_365D}}", end: "{{MODEL_END_DATE}}" },
+};
+const PERIOD_COMPARE_LABEL = {
+  overview_7d: { p: "from last week", y: "from last year" },
+  overview_30d: { p: "from prior 30d", y: "from last year" },
+  overview_90d: { p: "from prior 90d", y: "from last year" },
+  overview_365d: { p: "from prior year", y: "from prior year" },
+};
+
+function renderHeadlines() {
+  if (!OVERVIEW_HEADLINES) return;
+  const key = CURRENT_PERIOD || "overview_7d";
+  const h = OVERVIEW_HEADLINES[key];
+  if (!h) return;
+  const cur = h.current_period || {};
+  const prevCh = (h.previous_period || {}).change || {};
+  const yrCh = (h.previous_year || {}).change || {};
+  const label = PERIOD_LABELS[key];
+  const dates = PERIOD_DATES[key];
+  const compare = PERIOD_COMPARE_LABEL[key] || { p: "from prior period", y: "from last year" };
+
+  const overviewPage = document.getElementById("page-overview");
+  if (!overviewPage) return;
+
+  const head = overviewPage.querySelector(".headline");
+  if (head && cur.spend != null) {
+    head.innerHTML = `You spent <span class="num">${fmt$(cur.spend, 0)}</span> with a <span class="num">${(cur.roi.paid.point_estimate).toFixed(1)}×</span> paid ROI over the ${label.toLowerCase()}`;
+  }
+  // Update date pill label
+  const dp = document.getElementById("dp-overview");
+  if (dp && dates) {
+    const lbl = dp.querySelector(".dp-label");
+    if (lbl) lbl.textContent = `${label} (${dates.start} → ${dates.end})`;
+  }
+
+  const cards = overviewPage.querySelectorAll(".card-block");
+  const outcomeCard = cards[0];
+  if (!outcomeCard) return;
+  const tiles = outcomeCard.querySelectorAll(".stat-tile");
+  const baseline = cur.outcome && cur.outcome.baseline;
+  const paid = cur.outcome && cur.outcome.paid;
+  const totalOut = cur.outcome && cur.outcome.total;
+  const updates = [
+    [fmt$(baseline ? baseline.point_estimate : 0, 0), "Baseline + Spikes Outcome", (prevCh.outcome || {}).baseline, (yrCh.outcome || {}).baseline],
+    [fmt$(paid ? paid.point_estimate : 0, 2), "Paid Outcome", (prevCh.outcome || {}).paid, (yrCh.outcome || {}).paid],
+    [fmt$(totalOut || 0, 2), "Total Outcome", (prevCh.outcome || {}).total, (yrCh.outcome || {}).total],
+    [fmt$(cur.spend, 0), "Total Spend", prevCh.spend, yrCh.spend],
+    [(cur.roi.paid.point_estimate).toFixed(1) + "×", "Paid ROI", (prevCh.roi || {}).paid, (yrCh.roi || {}).paid],
+    [(cur.roi.blended).toFixed(1) + "×", "Blended ROI", (prevCh.roi || {}).blended, (yrCh.roi || {}).blended],
+  ];
+  tiles.forEach((tile, i) => {
+    if (!updates[i]) return;
+    const [val, lab, wow, yoy] = updates[i];
+    const vEl = tile.querySelector(".stat-val");
+    const lEl = tile.querySelector(".stat-label");
+    const dEl = tile.querySelector(".stat-delta");
+    const sEl = tile.querySelector(".stat-sub");
+    if (vEl) vEl.textContent = val;
+    if (lEl) lEl.textContent = lab;
+    if (dEl && wow != null) {
+      const n = parseFloat(wow);
+      const cls = n > 0 ? "up" : n < 0 ? "down" : "flat";
+      const arrow = n > 0 ? "▲" : n < 0 ? "▼" : "▬";
+      dEl.className = "stat-delta " + cls;
+      dEl.textContent = `${arrow} ${wow} ${compare.p}`;
+    }
+    if (sEl && yoy != null) sEl.textContent = `↗ ${yoy} ${compare.y}`;
+  });
+}
+
+function rebuildChannelsFromPeriod() {
+  // Update CHANNELS from REAL_DATA.summaries[CURRENT_PERIOD]
+  if (!window.REAL_DATA) return;
+  const R = window.REAL_DATA;
+  const period = CURRENT_PERIOD || "overview_7d";
+  const sum = (R.summaries || {})[period] || {};
+  const roi = sum.total_roi || [];
+  const mroi = sum.direct_mroi || [];
+  const imp = sum.direct_impact_shifted || [];
+  const byCh = {};
+  roi.forEach(r => { byCh[r.channel] = byCh[r.channel] || {}; byCh[r.channel].roi = r; });
+  mroi.forEach(r => { byCh[r.channel] = byCh[r.channel] || {}; byCh[r.channel].mroi = r; });
+  imp.forEach(r => { byCh[r.channel] = byCh[r.channel] || {}; byCh[r.channel].imp = r; });
+  const colorMap = Object.fromEntries((R.channels || []).map(c => [c.key, c.color]));
+  const order = ["overall","meta_prospecting","linear_tv","mailers","meta_retargeting","podcast","search_non_branded","search_branded","influencers"];
+  CHANNELS = order.filter(k => byCh[k]).map(k => {
+    const r = byCh[k].roi || {};
+    const m = byCh[k].mroi || {};
+    return {
+      key: k,
+      label: k + (k === "search_branded" ? " ▼" : ""),
+      color: colorMap[k] || "#7161EF",
+      spend7d: +r.spend || 0,
+      roi: +r.mean || 0,
+      mroi: +m.mean || 0,
+      roi_ci: [+r["2.5%"] || 0, +r["97.5%"] || 0],
+      mroi_ci: [+m["2.5%"] || 0, +m["97.5%"] || 0],
+    };
+  });
+
+  // Rebuild over/under
+  const impact_rows = imp.filter(r => r.channel !== "overall");
+  const spend_total = impact_rows.reduce((s, r) => s + (+r.spend || 0), 0);
+  const impact_total = impact_rows.reduce((s, r) => s + (+r.mean || 0), 0);
+  const ou = impact_rows.map(r => {
+    const share_eff = impact_total ? (+r.mean) / impact_total : 0;
+    const share_sp = spend_total ? (+r.spend) / spend_total : 0;
+    return { ch: r.channel, color: colorMap[r.channel] || "#7161EF", pct: (share_eff - share_sp) * 100 };
+  }).sort((a, b) => b.pct - a.pct);
+  OVER = ou.filter(x => x.pct >= 0);
+  UNDER = ou.filter(x => x.pct < 0);
+
+  // Rebuild waterfall
+  const overview_h = (R.overviews || {})[period] || {};
+  const cur = overview_h.current_period || {};
+  const baseline_outcome = ((cur.outcome || {}).baseline || {}).point_estimate || 0;
+  const total_outcome = (cur.outcome || {}).total || 0;
+  const paid_sorted = impact_rows.slice().sort((a, b) => (+b.mean) - (+a.mean));
+  const top6 = paid_sorted.slice(0, 6);
+  const other_sum = paid_sorted.slice(6).reduce((s, r) => s + (+r.mean || 0), 0);
+  WATERFALL = [
+    { label: "Baseline", value: baseline_outcome, color: "#2B2F3B" },
+  ];
+  top6.forEach(r => WATERFALL.push({ label: r.channel, value: +r.mean, color: colorMap[r.channel] || "#7161EF" }));
+  WATERFALL.push({ label: "Other", value: other_sum, color: "#6E7281" });
+  const sumSoFar = WATERFALL.reduce((s, w) => s + w.value, 0);
+  WATERFALL.push({ label: "Unexplained Variation", value: total_outcome - sumSoFar, color: "#22252E" });
+}
+
+function applyPeriod(newPeriod) {
+  CURRENT_PERIOD = newPeriod;
+  rebuildChannelsFromPeriod();
+  renderHeadlines();
+  renderEffTable();
+  renderOverUnder();
+  renderWaterfall();
+  // If a channel detail page is active, re-render it
+  const hash = (location.hash || "").replace(/^#/, "");
+  if (hash.startsWith("ch-")) renderChannelDetail(hash.slice(3));
+  document.querySelectorAll(".date-menu-item").forEach(it => {
+    it.classList.toggle("active", it.dataset.period === newPeriod);
+  });
+}
+
+function initDatePickers() {
+  const periods = ["overview_7d", "overview_30d", "overview_90d", "overview_365d"];
+  document.querySelectorAll(".date-pill").forEach(pill => {
+    const menu = pill.querySelector(".date-menu");
+    if (!menu) return;
+    menu.innerHTML = periods.map(p => {
+      const dates = PERIOD_DATES[p];
+      const lbl = `${PERIOD_LABELS[p]} (${dates.start} → ${dates.end})`;
+      return `<div class="date-menu-item ${p === CURRENT_PERIOD ? "active" : ""}" data-period="${p}">${lbl}</div>`;
+    }).join("");
+    pill.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const item = e.target.closest(".date-menu-item");
+      if (item) {
+        applyPeriod(item.dataset.period);
+        pill.classList.remove("open");
+        return;
+      }
+      // Toggle dropdown
+      document.querySelectorAll(".date-pill.open").forEach(p => { if (p !== pill) p.classList.remove("open"); });
+      pill.classList.toggle("open");
+    });
+  });
+  document.addEventListener("click", () => {
+    document.querySelectorAll(".date-pill.open").forEach(p => p.classList.remove("open"));
+  });
+}
+
+function initTabs() {
+  // Generic .tab-row tab handler: marks active sibling
+  document.querySelectorAll(".tab-row").forEach(row => {
+    row.addEventListener("click", (e) => {
+      const item = e.target.closest(".tab-item");
+      if (!item) return;
+      row.querySelectorAll(".tab-item").forEach(t => t.classList.remove("active"));
+      item.classList.add("active");
+      const handler = row.dataset.tab;
+      const value = item.dataset.value;
+      if (!handler || !value) return;
+      handleTabChange(handler, value);
+    });
+  });
+  // Backtest tabs
+  document.querySelectorAll("#page-backtests .backtest-tab").forEach(tab => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll("#page-backtests .backtest-tab").forEach(t => t.classList.remove("active"));
+      tab.classList.add("active");
+      const v = tab.dataset.value;
+      if (v) { PERIOD_TABS.backtestPeriod = v; renderBacktests(); }
+    });
+  });
+}
+
+function handleTabChange(handler, value) {
+  if (handler === "spendSummary") {
+    PERIOD_TABS.spendSummary = value;
+    renderWeeklySpendKpi();
+    renderSpendPerChannel();
+  } else if (handler === "satMetric") {
+    PERIOD_TABS.satMetric = value;
+    renderSaturationAll();
+  } else if (handler === "spikesView") {
+    PERIOD_TABS.spikesView = value;
+    renderSpikesChart();
+    renderSpikesTable();
+  } else if (handler === "contextVar") {
+    PERIOD_TABS.contextVar = value;
+    renderContextVariable();
+    renderContextEffectTime();
+  } else if (handler === "chHistorical") {
+    PERIOD_TABS.chHistorical = value;
+    const key = (location.hash || "").replace(/^#ch-/, "");
+    if (key) renderChannelHistorical(key);
+  } else if (handler === "chImpact") {
+    PERIOD_TABS.chImpact = value;
+    const key = (location.hash || "").replace(/^#ch-/, "");
+    if (key) renderChannelImpact(key);
+  } else if (handler === "baselineGran") {
+    PERIOD_TABS.baselineGran = value;
+    renderBaselineSummary("baseline-summary", false);
+    renderBaselineSummary("baseline-spikes", true);
+  }
+}
+
+function renderBacktestHeaders() {
+  if (!BACKTEST_SUMMARY) return;
+  const tabs = document.querySelectorAll("#page-backtests .backtest-tab");
+  BACKTEST_SUMMARY.forEach((b, i) => {
+    if (!tabs[i]) return;
+    const title = tabs[i].querySelector(".bt-title");
+    const err = tabs[i].querySelector(".bt-err");
+    if (title) title.textContent = b.period;
+    if (err) err.textContent = `📅 ${b.forecast_error.toFixed(2)}% forecast error`;
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+renderEffTable();
+renderOverUnder();
+renderWaterfall();
+renderWeeklySpendKpi();
+renderSpendPerChannel();
+renderSaturationAll();
+renderTimeShiftAll();
+renderLFWaterfall();
+renderBaselineSummary("baseline-summary", false);
+renderBaselineSummary("baseline-spikes", true);
+renderSpikesChart();
+renderSpikesTable();
+renderContextEffects();
+renderContextVariable();
+renderContextEffectTime();
+renderBacktests();
+renderPVP();
+renderExperiments();
+renderHeadlines();
+renderBacktestHeaders();
+initDatePickers();
+initTabs();
+route();
+</script>
+
+</body>
+</html>

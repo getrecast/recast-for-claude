@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Official Recast marketplace for Claude Code.",
-    "version": "1.11.0"
+    "version": "1.12.1"
   },
   "plugins": [
     {
@@ -21,11 +21,22 @@
         "api"
       ],
       "skills": [
+        "./skills/channel-mroi",
+        "./skills/cross-unit-roi-charts",
+        "./skills/deployment-comparison",
+        "./skills/experimentation-roadmap",
         "./skills/forecaster-api",
         "./skills/getting-started",
+        "./skills/incrementality-cpa",
+        "./skills/lower-funnel-decomposition",
         "./skills/optimizer-api",
+        "./skills/period-comparison",
         "./skills/plans-api",
-        "./skills/reporter-api"
+        "./skills/reporter-api",
+        "./skills/saturation-curves",
+        "./skills/spend-decomposition",
+        "./skills/testing-roadmap",
+        "./skills/whitelabel-insights"
       ]
     }
   ]
